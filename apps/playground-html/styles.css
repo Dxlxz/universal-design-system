@@ -1,0 +1,27 @@
+/* Bundled CSS for static playground — relative imports into packages */
+@import "../../packages/tokens/src/tokens.css";
+@import "../../packages/css/src/foundation/index.css";
+@import "../../packages/css/src/motion/index.css";
+@import "../../packages/css/src/components/index.css";
+@import "../../packages/css/src/themes/brands/teal.css";
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

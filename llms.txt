@@ -1,0 +1,80 @@
+# Universal Design System
+> One folder containing Full-Stack UDS: packages (@uds/*), agents, docs, and apps. AI- and human-readable. Motto: Simple. Optimal. No hidden debt. Optimal = right-sized. Pressed: consistency + reusability. Laws/standards/books: docs/research/top-frontend-laws-rules-books-2026.md.
+
+## Start (humans + agents)
+- [README.md](README.md): This folder is UDS; map and commands
+- [docs/STRUCTURE.md](docs/STRUCTURE.md): Full directory map
+- [docs/start/README.md](docs/start/README.md): Install · greenfield · brownfield
+- [docs/start/INSTALL.md](docs/start/INSTALL.md): Package + CSS install
+- [docs/start/GREENFIELD.md](docs/start/GREENFIELD.md): New app
+- [docs/start/BROWNFIELD.md](docs/start/BROWNFIELD.md): Existing app migration
+- [docs/guides/DAY1.md](docs/guides/DAY1.md): Pull → pnpm day1 → live UI+API
+- [docs/guides/golden-path-fullstack.md](docs/guides/golden-path-fullstack.md): Prove full-stack slice
+- [docs/glossary.md](docs/glossary.md): Vocabulary
+- [docs/faq.md](docs/faq.md): FAQ
+- [AGENTS.md](AGENTS.md): Coding agent contract (read first for code)
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribute
+- [SECURITY.md](SECURITY.md): Security reporting
+
+## Agent policy
+- [agents/RULES.md](agents/RULES.md): Non-negotiables
+- [agents/LAWS-CHEATCARD.md](agents/LAWS-CHEATCARD.md): Fitts · Hick · Jakob · Nielsen · WCAG (one screen)
+- [agents/BANNED-PATTERNS.md](agents/BANNED-PATTERNS.md): Anti-slop + dual-kit bans
+- [agents/CONFLICT-ORDER.md](agents/CONFLICT-ORDER.md): Which doc wins
+- [agents/decisions/CHEATSHEET.md](agents/decisions/CHEATSHEET.md): ⭐ defaults
+- [agents/decisions/hci.md](agents/decisions/hci.md): HCI tables law-tagged
+- [agents/decisions/00-decision-protocol.md](agents/decisions/00-decision-protocol.md): Decision block format
+- [agents/PR-CHECKLIST-UI.md](agents/PR-CHECKLIST-UI.md): UI PR checklist
+- [agents/PR-CHECKLIST-FULLSTACK.md](agents/PR-CHECKLIST-FULLSTACK.md): API/data/jobs PR checklist
+
+## Runtime packages
+- [packages/tokens](packages/tokens): OKLCH token SSOT
+- [packages/css](packages/css): Foundation, themes, .uds-*
+- [packages/tailwind](packages/tailwind): Tailwind v4 theme bridge
+- [packages/react](packages/react): React facade (requires TW v4)
+- [packages/cli](packages/cli): uds CLI
+- [packages/validation](packages/validation): Zod + AppError helpers
+
+## Apps (demos)
+- [apps/playground-vite](apps/playground-vite): Vite + React playground
+- [apps/playground-next](apps/playground-next): Next App Router playground
+- [apps/storybook](apps/storybook): Component gallery
+- [apps/api](apps/api): Hono reference API
+- [apps/worker](apps/worker): Job runner demo
+
+## Docs indexes
+- [docs/INDEX.md](docs/INDEX.md): Master index
+- [docs/guides/README.md](docs/guides/README.md): FE how-tos
+- [docs/backend/README.md](docs/backend/README.md): Backend layer
+- [docs/research/README.md](docs/research/README.md): Research top-* catalog
+- [docs/architecture/README.md](docs/architecture/README.md): System architecture
+- [docs/team/README.md](docs/team/README.md): Roles and multi-POV
+- [docs/governance/contributing.md](docs/governance/contributing.md): Contribute
+- [docs/governance/versioning.md](docs/governance/versioning.md): SemVer
+
+## Design principles (pressed)
+- [docs/design/consistency.md](docs/design/consistency.md): Consistency first — one facade, status, errors, naming
+- [docs/design/reusability.md](docs/design/reusability.md): Reuse first — facade, tokens, contracts; promote at 2+ uses
+- [docs/design/principles.md](docs/design/principles.md): P0a consistency · P0b reuse · P1–P4
+- [docs/research/top-frontend-laws-rules-books-2026.md](docs/research/top-frontend-laws-rules-books-2026.md): Fitts/Hick/Jakob · Nielsen · WCAG · ADA/EAA · books/PDFs
+- [docs/design/nielsen-heuristics.md](docs/design/nielsen-heuristics.md): Nielsen 10 → UDS
+- [docs/design/wcag-checklist.md](docs/design/wcag-checklist.md): WCAG 2.2 AA
+
+## Critical research (2026)
+- [docs/research/top-documentation-styles-2026.md](docs/research/top-documentation-styles-2026.md): AGENTS.md, llms.txt, Diátaxis, AI+human docs
+- [docs/research/top-agent-skills-hooks-loops-2026.md](docs/research/top-agent-skills-hooks-loops-2026.md): Skills, hooks, goals, loops, recursive learning
+- [docs/research/full-stack-design-system-2026.md](docs/research/full-stack-design-system-2026.md): Full-stack UDS definition
+- [docs/research/ai-slop-anti-patterns-2026.md](docs/research/ai-slop-anti-patterns-2026.md): Anti-slop
+- [docs/research/top-consistency-phases-modules-2026.md](docs/research/top-consistency-phases-modules-2026.md): Consistency · phases/plans · modules · git submodules vs workspace/npm
+- [docs/guides/consistency-phases-modules-playbook.md](docs/guides/consistency-phases-modules-playbook.md): Playbook checklists (phases, modules, consume modes)
+- [docs/research/top-naming-standardization-versioning-docs-2026.md](docs/research/top-naming-standardization-versioning-docs-2026.md): Naming · files · standardize vs normalize · SemVer · documentation map
+- [docs/guides/naming-standardization-versioning-playbook.md](docs/guides/naming-standardization-versioning-playbook.md): Naming/versioning/docs day-to-day checklists
+- [docs/governance/versioning.md](docs/governance/versioning.md): Package SemVer + Changesets policy
+
+## Skills
+- [.grok/skills/uds-bootstrap/SKILL.md](.grok/skills/uds-bootstrap/SKILL.md)
+- [.grok/skills/uds-ui-screen/SKILL.md](.grok/skills/uds-ui-screen/SKILL.md)
+- [.grok/skills/uds-decide/SKILL.md](.grok/skills/uds-decide/SKILL.md)
+- [.grok/skills/uds-design-ssot/SKILL.md](.grok/skills/uds-design-ssot/SKILL.md)
+- [.grok/skills/uds-verify/SKILL.md](.grok/skills/uds-verify/SKILL.md)
+- [.grok/skills/uds-api/SKILL.md](.grok/skills/uds-api/SKILL.md)

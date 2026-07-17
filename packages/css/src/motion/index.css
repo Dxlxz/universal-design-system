@@ -1,0 +1,65 @@
+/**
+ * UDS motion — duration tiers + reduced-motion honor
+ *
+ * Tiers:
+ *   instant  0ms     safety / validation
+ *   fast     100ms   micro chrome
+ *   state    150ms   hover / focus / chevron
+ *   popover  200ms   dropdown, tooltip, select
+ *   overlay  300ms   sheet, modal, drawer
+ */
+
+.uds-motion-instant {
+  transition-duration: var(--duration-instant);
+}
+
+.uds-motion-fast {
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.uds-motion-state {
+  transition-duration: var(--duration-state);
+  transition-timing-function: var(--ease-standard);
+}
+
+.uds-motion-popover {
+  transition-duration: var(--duration-popover);
+  transition-timing-function: var(--ease-emphasis);
+}
+
+.uds-motion-overlay {
+  transition-duration: var(--duration-overlay);
+  transition-timing-function: var(--ease-emphasis);
+}
+
+/* Common property sets */
+.uds-transition-colors {
+  transition-property: color, background-color, border-color, box-shadow, outline-color;
+  transition-duration: var(--duration-state);
+  transition-timing-function: var(--ease-standard);
+}
+
+.uds-transition-transform {
+  transition-property: transform, opacity;
+  transition-duration: var(--duration-popover);
+  transition-timing-function: var(--ease-emphasis);
+}
+
+/* Never animate safety / validation verdicts */
+.uds-motion-none,
+[data-motion="none"] {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

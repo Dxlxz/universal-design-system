@@ -1,0 +1,8 @@
+/**
+ * @uds/css entry — fixed import order (tokens → foundation → motion → components → themes)
+ */
+@import "@uds/tokens/tokens.css";
+@import "./foundation/index.css";
+@import "./motion/index.css";
+@import "./components/index.css";
+@import "./themes/default.css";

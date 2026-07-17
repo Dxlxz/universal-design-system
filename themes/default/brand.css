@@ -1,0 +1,5 @@
+/**
+ * Default brand theme — noop.
+ * :root already defines blue brand surface + --brand-h: 264.
+ * Import for explicit contract completeness; no overrides.
+ */

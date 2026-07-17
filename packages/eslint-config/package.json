@@ -1,0 +1,28 @@
+{
+  "name": "@uds/eslint-config",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Shared ESLint flat configs for Universal Design System consumers",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "scripts": {
+    "lint": "echo ok",
+    "build": "echo ok",
+    "test": "echo ok",
+    "typecheck": "echo ok"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.30.1"
+  },
+  "license": "MIT"
+}

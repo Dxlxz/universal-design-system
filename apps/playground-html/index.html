@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UDS — HTML Playground</title>
+    <link rel="stylesheet" href="./playground.css" />
+    <style>
+      /* Playground chrome only — product apps should not invent one-off radii */
+      .pg-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        padding: var(--space-4) var(--page-pad-x);
+        background: var(--header);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .pg-header__brand {
+        font-weight: 600;
+        font-size: 0.9375rem;
+        letter-spacing: -0.01em;
+      }
+
+      .pg-header__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+      }
+
+      .pg-section {
+        margin-block: var(--space-8);
+      }
+
+      .pg-section__title {
+        margin: 0 0 var(--space-4);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+      }
+
+      .pg-grid {
+        display: grid;
+        gap: var(--space-4);
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      }
+
+      .pg-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .pg-swatch-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        align-items: center;
+      }
+
+      .pg-status-demo {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 0.875rem;
+      }
+
+      .pg-status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-full);
+        background: currentColor;
+        flex-shrink: 0;
+      }
+
+      /* Simple status icons (SVG) — product may pass richer icons */
+      .pg-icon {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pg-header">
+      <div class="pg-header__brand">Universal Design System — HTML playground</div>
+      <div class="pg-header__actions">
+        <button type="button" class="uds-btn uds-btn--outline uds-btn--sm" id="toggle-theme" aria-pressed="false">
+          Toggle dark
+        </button>
+        <label class="uds-type-caption" for="brand-select" style="display: inline-flex; align-items: center; gap: 0.5rem">
+          Brand
+          <select id="brand-select" class="uds-input" style="width: auto; height: 2rem; min-height: 2rem">
+            <option value="">default (blue)</option>
+            <option value="teal">teal</option>
+            <option value="emerald">emerald</option>
+            <option value="amber">amber</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="uds-page">
+      <h1 class="uds-type-display">CSS kit demo</h1>
+      <p class="uds-type-body uds-type-muted" style="margin-top: var(--space-2); max-width: 40rem">
+        Static HTML using <code class="uds-type-mono">@uds/css</code> and
+        <code class="uds-type-mono">.uds-*</code> classes — no React, no Tailwind required.
+      </p>
+
+      <!-- Buttons -->
+      <section class="pg-section" aria-labelledby="sec-buttons">
+        <h2 class="pg-section__title" id="sec-buttons">Buttons</h2>
+        <div class="uds-row">
+          <button type="button" class="uds-btn uds-btn--primary">Primary</button>
+          <button type="button" class="uds-btn uds-btn--secondary">Secondary</button>
+          <button type="button" class="uds-btn uds-btn--outline">Outline</button>
+          <button type="button" class="uds-btn uds-btn--ghost">Ghost</button>
+          <button type="button" class="uds-btn uds-btn--destructive">Destructive</button>
+          <button type="button" class="uds-btn uds-btn--primary" disabled>Disabled</button>
+          <button type="button" class="uds-btn uds-btn--primary" data-pending="true">Pending</button>
+        </div>
+        <div class="uds-row" style="margin-top: var(--space-3)">
+          <button type="button" class="uds-btn uds-btn--primary uds-btn--sm">Small</button>
+          <button type="button" class="uds-btn uds-btn--primary uds-btn--md">Medium</button>
+          <button type="button" class="uds-btn uds-btn--primary uds-btn--lg">Large</button>
+        </div>
+      </section>
+
+      <!-- Forms -->
+      <section class="pg-section" aria-labelledby="sec-forms">
+        <h2 class="pg-section__title" id="sec-forms">Inputs</h2>
+        <div class="pg-grid">
+          <div class="pg-field">
+            <label class="uds-type-label" for="email">Email</label>
+            <input class="uds-input" id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="pg-field">
+            <label class="uds-type-label" for="invalid">Invalid</label>
+            <input
+              class="uds-input"
+              id="invalid"
+              type="text"
+              value="not-an-email"
+              aria-invalid="true"
+              aria-describedby="invalid-hint"
+            />
+            <p class="uds-type-caption" id="invalid-hint" style="color: var(--status-danger)">Enter a valid email address.</p>
+          </div>
+          <div class="pg-field">
+            <label class="uds-type-label" for="disabled-input">Disabled</label>
+            <input class="uds-input" id="disabled-input" type="text" value="Read only value" disabled />
+          </div>
+        </div>
+        <div class="pg-field" style="margin-top: var(--space-4); max-width: 36rem">
+          <label class="uds-type-label" for="notes">Notes</label>
+          <textarea class="uds-textarea" id="notes" rows="4" placeholder="Write a short note…"></textarea>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section class="pg-section" aria-labelledby="sec-cards">
+        <h2 class="pg-section__title" id="sec-cards">Cards</h2>
+        <div class="pg-grid">
+          <article class="uds-card">
+            <header class="uds-card__header">
+              <h3 class="uds-card__title">Project settings</h3>
+              <p class="uds-card__description">Elevated card surface on canvas background.</p>
+            </header>
+            <div class="uds-card__body">
+              Form controls use <strong>card</strong> fill, not transparent wash over the page canvas.
+            </div>
+            <footer class="uds-card__footer">
+              <button type="button" class="uds-btn uds-btn--primary uds-btn--sm">Save</button>
+              <button type="button" class="uds-btn uds-btn--ghost uds-btn--sm">Cancel</button>
+            </footer>
+          </article>
+          <article class="uds-card uds-card--interactive" tabindex="0">
+            <header class="uds-card__header">
+              <h3 class="uds-card__title">Interactive card</h3>
+              <p class="uds-card__description">Hover and focus-visible affordances.</p>
+            </header>
+            <div class="uds-card__body">Use for clickable summary tiles. Prefer real navigation targets in production.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Badges -->
+      <section class="pg-section" aria-labelledby="sec-badges">
+        <h2 class="pg-section__title" id="sec-badges">Badges</h2>
+        <div class="pg-swatch-row">
+          <span class="uds-badge uds-badge--primary">Primary</span>
+          <span class="uds-badge uds-badge--danger">
+            <span class="uds-badge__icon" aria-hidden="true">
+              <svg class="pg-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="8" cy="8" r="6" />
+                <path d="M8 5v3.5M8 11h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            Danger
+          </span>
+          <span class="uds-badge uds-badge--warning">
+            <span class="uds-badge__icon" aria-hidden="true">
+              <svg class="pg-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M8 2.5 14 13H2L8 2.5Z" stroke-linejoin="round" />
+                <path d="M8 7v2.5M8 11.5h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            Warning
+          </span>
+          <span class="uds-badge uds-badge--success">
+            <span class="uds-badge__icon" aria-hidden="true">
+              <svg class="pg-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="8" cy="8" r="6" />
+                <path d="m5.5 8.2 1.8 1.8 3.2-3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            Success
+          </span>
+          <span class="uds-badge uds-badge--info">Info</span>
+          <span class="uds-badge uds-badge--neutral">Neutral</span>
+        </div>
+        <p class="uds-type-caption" style="margin-top: var(--space-3)">
+          Status is always <strong>icon + label + color</strong> — never color alone.
+        </p>
+      </section>
+
+      <!-- Alerts -->
+      <section class="pg-section" aria-labelledby="sec-alerts">
+        <h2 class="pg-section__title" id="sec-alerts">Alerts</h2>
+        <div class="uds-stack">
+          <div class="uds-alert uds-alert--danger" role="alert">
+            <span class="uds-alert__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="8" cy="8" r="6" />
+                <path d="M8 5v3.5M8 11h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="uds-alert__content">
+              <p class="uds-alert__title">Payment failed</p>
+              <p class="uds-alert__description">Card declined. Update billing details and try again.</p>
+            </div>
+          </div>
+          <div class="uds-alert uds-alert--warning">
+            <span class="uds-alert__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M8 2.5 14 13H2L8 2.5Z" stroke-linejoin="round" />
+                <path d="M8 7v2.5M8 11.5h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="uds-alert__content">
+              <p class="uds-alert__title">Quota nearly full</p>
+              <p class="uds-alert__description">You have used 90% of your monthly allowance.</p>
+            </div>
+          </div>
+          <div class="uds-alert uds-alert--success">
+            <span class="uds-alert__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="8" cy="8" r="6" />
+                <path d="m5.5 8.2 1.8 1.8 3.2-3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="uds-alert__content">
+              <p class="uds-alert__title">Changes saved</p>
+              <p class="uds-alert__description">Your profile was updated successfully.</p>
+            </div>
+          </div>
+          <div class="uds-alert uds-alert--info">
+            <span class="uds-alert__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="8" cy="8" r="6" />
+                <path d="M8 7v4M8 5h.01" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="uds-alert__content">
+              <p class="uds-alert__title">Maintenance window</p>
+              <p class="uds-alert__description">API writes pause Sunday 02:00–03:00 UTC.</p>
+            </div>
+          </div>
+          <div class="uds-alert uds-alert--neutral">
+            <div class="uds-alert__content">
+              <p class="uds-alert__title">Tip</p>
+              <p class="uds-alert__description">Prefer semantic tokens in product CSS — never hardcode OKLCH.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty / loading / error pattern reminder -->
+      <section class="pg-section" aria-labelledby="sec-states">
+        <h2 class="pg-section__title" id="sec-states">State completeness</h2>
+        <div class="uds-card">
+          <header class="uds-card__header">
+            <h3 class="uds-card__title">No results</h3>
+            <p class="uds-card__description">Empty state with a clear next action.</p>
+          </header>
+          <div class="uds-card__body uds-type-muted">
+            Nothing matches your filters. Clear filters or create a new item.
+          </div>
+          <footer class="uds-card__footer">
+            <button type="button" class="uds-btn uds-btn--primary uds-btn--sm">Create item</button>
+            <button type="button" class="uds-btn uds-btn--ghost uds-btn--sm">Clear filters</button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("toggle-theme");
+        var brandSelect = document.getElementById("brand-select");
+
+        var brandLinks = {
+          teal: "../../packages/css/src/themes/brands/teal.css",
+          emerald: "../../packages/css/src/themes/brands/emerald.css",
+          amber: "../../packages/css/src/themes/brands/amber.css",
+        };
+        var activeBrandLink = null;
+
+        function setDark(on) {
+          root.classList.toggle("dark", on);
+          toggle.setAttribute("aria-pressed", on ? "true" : "false");
+          toggle.textContent = on ? "Toggle light" : "Toggle dark";
+          try {
+            localStorage.setItem("uds-playground-dark", on ? "1" : "0");
+          } catch (e) {}
+        }
+
+        var stored = null;
+        try {
+          stored = localStorage.getItem("uds-playground-dark");
+        } catch (e) {}
+        setDark(stored === "1");
+
+        toggle.addEventListener("click", function () {
+          setDark(!root.classList.contains("dark"));
+        });
+
+        brandSelect.addEventListener("change", function () {
+          var value = brandSelect.value;
+          if (activeBrandLink) {
+            activeBrandLink.remove();
+            activeBrandLink = null;
+          }
+          if (value) {
+            root.setAttribute("data-brand", value);
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = brandLinks[value];
+            document.head.appendChild(link);
+            activeBrandLink = link;
+          } else {
+            root.removeAttribute("data-brand");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

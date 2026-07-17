@@ -1,0 +1,23 @@
+# Default — adjust GitHub usernames/teams when the org is ready.
+# Docs: docs/team/review-matrix.md · docs/team/decision-ownership.md
+
+* @Dale
+
+# Design system packages
+/packages/tokens/ @Dale
+/packages/css/ @Dale
+/packages/tailwind/ @Dale
+/packages/react/ @Dale
+/packages/validation/ @Dale
+/packages/eslint-config/ @Dale
+/packages/cli/ @Dale
+
+# Agent contract
+/AGENTS.md @Dale
+/agents/ @Dale
+
+# Governance & security
+/docs/governance/ @Dale
+/SECURITY.md @Dale
+/CONTRIBUTING.md @Dale
+/.github/ @Dale

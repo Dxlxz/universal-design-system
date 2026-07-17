@@ -1,0 +1,29 @@
+{
+  "name": "@uds/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UDS reference Hono API skeleton (in-memory demo — not production DB)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\"",
+    "lint": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.3",
+    "@uds/validation": "workspace:*",
+    "hono": "^4.7.11",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@uds/tsconfig": "workspace:*",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@uds/css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UDS web CSS contract — tokens re-export, foundation, motion, .uds-* kit, themes",
+  "license": "MIT",
+  "files": [
+    "src",
+    "package.json"
+  ],
+  "main": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./tokens.css": "./src/tokens.css",
+    "./foundation.css": "./src/foundation/index.css",
+    "./foundation/index.css": "./src/foundation/index.css",
+    "./motion.css": "./src/motion/index.css",
+    "./motion/index.css": "./src/motion/index.css",
+    "./components.css": "./src/components/index.css",
+    "./components/index.css": "./src/components/index.css",
+    "./themes/default.css": "./src/themes/default.css",
+    "./themes/soft-saas.css": "./src/themes/soft-saas.css",
+    "./themes/brands/teal.css": "./src/themes/brands/teal.css",
+    "./themes/brands/emerald.css": "./src/themes/brands/emerald.css",
+    "./themes/brands/amber.css": "./src/themes/brands/amber.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@uds/tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('@uds/css: CSS-only package, nothing to build')\"",
+    "test": "node -e \"process.exit(0)\"",
+    "lint": "node -e \"process.exit(0)\"",
+    "typecheck": "node -e \"process.exit(0)\""
+  }
+}

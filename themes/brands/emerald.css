@@ -1,0 +1,23 @@
+/**
+ * Brand pack: emerald (green family)
+ * Sets full brand surface + --brand-h. Never touch --status-*.
+ */
+:root,
+[data-brand="emerald"] {
+  --brand-h: 147;
+  --brand-100: var(--green-100);
+  --brand-500: var(--green-500);
+  --brand-700: var(--green-700);
+  --brand-800: var(--green-800);
+  --brand-1000: var(--green-1000);
+}
+
+.dark,
+.dark[data-brand="emerald"] {
+  --brand-h: 147;
+  --brand-100: var(--green-100);
+  --brand-500: var(--green-500);
+  --brand-700: var(--green-700);
+  --brand-800: var(--green-800);
+  --brand-1000: var(--green-1000);
+}

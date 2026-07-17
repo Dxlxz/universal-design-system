@@ -1,0 +1,66 @@
+/* ─── Input ──────────────────────────────────────────────────────────── */
+
+.uds-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0 var(--space-3);
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  transition:
+    border-color var(--duration-state) var(--ease-standard),
+    box-shadow var(--duration-state) var(--ease-standard),
+    background-color var(--duration-state) var(--ease-standard);
+}
+
+.uds-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.uds-input:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: color-mix(in oklch, var(--border) 70%, var(--foreground));
+}
+
+.uds-input:focus {
+  outline: none;
+}
+
+.uds-input:focus-visible {
+  border-color: var(--ring);
+  box-shadow: var(--focus-ring);
+}
+
+.uds-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--fill-muted);
+}
+
+.uds-input[aria-invalid="true"] {
+  border-color: var(--status-danger);
+}
+
+.uds-input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--status-danger);
+}
+
+.uds-input--sm {
+  height: var(--control-sm);
+  min-height: var(--control-sm);
+  font-size: 0.8125rem;
+}
+
+.uds-input--lg {
+  height: var(--control-lg);
+  min-height: var(--control-lg);
+  font-size: 1rem;
+}

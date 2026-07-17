@@ -1,0 +1,24 @@
+/**
+ * Brand pack: amber
+ * Sets full brand surface + --brand-h. Never touch --status-*.
+ * Note: amber brand is not the same as --status-warning (status stays fixed).
+ */
+:root,
+[data-brand="amber"] {
+  --brand-h: 75;
+  --brand-100: var(--amber-100);
+  --brand-500: var(--amber-500);
+  --brand-700: var(--amber-700);
+  --brand-800: var(--amber-800);
+  --brand-1000: var(--amber-1000);
+}
+
+.dark,
+.dark[data-brand="amber"] {
+  --brand-h: 75;
+  --brand-100: var(--amber-100);
+  --brand-500: var(--amber-500);
+  --brand-700: var(--amber-700);
+  --brand-800: var(--amber-800);
+  --brand-1000: var(--amber-1000);
+}

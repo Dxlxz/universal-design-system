@@ -1,0 +1,81 @@
+/* ─── Badge ──────────────────────────────────────────────────────────── */
+
+.uds-badge {
+  --uds-badge-bg: var(--badge-neutral-bg);
+  --uds-badge-fg: var(--status-neutral-foreground);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: 1.5rem;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--uds-badge-bg);
+  color: var(--uds-badge-fg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.uds-badge--primary {
+  --uds-badge-bg: var(--badge-primary-bg);
+  --uds-badge-fg: var(--brand-1000);
+}
+
+.uds-badge--danger {
+  --uds-badge-bg: var(--badge-danger-bg);
+  --uds-badge-fg: var(--status-danger-foreground);
+}
+
+.uds-badge--warning {
+  --uds-badge-bg: var(--badge-warning-bg);
+  --uds-badge-fg: var(--status-warning-foreground);
+}
+
+.uds-badge--success {
+  --uds-badge-bg: var(--badge-success-bg);
+  --uds-badge-fg: var(--status-success-foreground);
+}
+
+.uds-badge--neutral {
+  --uds-badge-bg: var(--badge-neutral-bg);
+  --uds-badge-fg: var(--status-neutral-foreground);
+}
+
+.uds-badge--info {
+  --uds-badge-bg: var(--badge-info-bg);
+  --uds-badge-fg: var(--status-info-foreground);
+}
+
+/* Legacy alias modifiers (prefer canonical names above) */
+.uds-badge--blocking {
+  --uds-badge-bg: var(--badge-blocking-bg);
+  --uds-badge-fg: var(--status-blocking-foreground);
+}
+
+.uds-badge--clear {
+  --uds-badge-bg: var(--badge-clear-bg);
+  --uds-badge-fg: var(--status-clear-foreground);
+}
+
+.uds-badge--pending {
+  --uds-badge-bg: var(--badge-pending-bg);
+  --uds-badge-fg: var(--status-pending-foreground);
+}
+
+.uds-badge__icon {
+  display: inline-flex;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.uds-badge__icon > svg {
+  width: 100%;
+  height: 100%;
+}

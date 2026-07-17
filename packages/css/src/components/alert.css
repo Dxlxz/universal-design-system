@@ -1,0 +1,94 @@
+/* ─── Alert ──────────────────────────────────────────────────────────── */
+
+.uds-alert {
+  --uds-alert-bg: var(--badge-neutral-bg);
+  --uds-alert-fg: var(--foreground);
+  --uds-alert-border: var(--border);
+  --uds-alert-accent: var(--status-neutral);
+
+  display: flex;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: 1px solid var(--uds-alert-border);
+  border-left-width: 3px;
+  border-left-color: var(--uds-alert-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--uds-alert-bg);
+  color: var(--uds-alert-fg);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.uds-alert__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  color: var(--uds-alert-accent);
+}
+
+.uds-alert__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.uds-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.uds-alert__title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--uds-alert-fg);
+  margin: 0;
+}
+
+.uds-alert__description {
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.uds-alert--danger {
+  --uds-alert-bg: var(--badge-danger-bg);
+  --uds-alert-border: color-mix(in oklch, var(--status-danger) 28%, var(--border));
+  --uds-alert-accent: var(--status-danger);
+  --uds-alert-fg: var(--foreground);
+}
+
+.uds-alert--warning {
+  --uds-alert-bg: var(--badge-warning-bg);
+  --uds-alert-border: color-mix(in oklch, var(--status-warning) 28%, var(--border));
+  --uds-alert-accent: var(--status-warning);
+  --uds-alert-fg: var(--foreground);
+}
+
+.uds-alert--success {
+  --uds-alert-bg: var(--badge-success-bg);
+  --uds-alert-border: color-mix(in oklch, var(--status-success) 28%, var(--border));
+  --uds-alert-accent: var(--status-success);
+  --uds-alert-fg: var(--foreground);
+}
+
+.uds-alert--neutral {
+  --uds-alert-bg: var(--badge-neutral-bg);
+  --uds-alert-border: var(--border);
+  --uds-alert-accent: var(--status-neutral);
+  --uds-alert-fg: var(--foreground);
+}
+
+.uds-alert--info {
+  --uds-alert-bg: var(--badge-info-bg);
+  --uds-alert-border: color-mix(in oklch, var(--status-info) 28%, var(--border));
+  --uds-alert-accent: var(--status-info);
+  --uds-alert-fg: var(--foreground);
+}

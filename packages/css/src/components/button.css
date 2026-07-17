@@ -1,0 +1,132 @@
+/* ─── Button ─────────────────────────────────────────────────────────── */
+
+.uds-btn {
+  --uds-btn-height: var(--control-md);
+  --uds-btn-px: var(--space-4);
+  --uds-btn-fs: 0.875rem;
+  --uds-btn-bg: var(--primary);
+  --uds-btn-fg: var(--primary-foreground);
+  --uds-btn-border: transparent;
+  --uds-btn-hover-bg: var(--primary-hover);
+  --uds-btn-hover-fg: var(--primary-foreground);
+  --uds-btn-active-bg: var(--primary-hover);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: var(--uds-btn-height);
+  min-height: var(--uds-btn-height);
+  padding: 0 var(--uds-btn-px);
+  margin: 0;
+  border: 1px solid var(--uds-btn-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--uds-btn-bg);
+  color: var(--uds-btn-fg);
+  font-family: var(--font-sans);
+  font-size: var(--uds-btn-fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  transition:
+    background-color var(--duration-state) var(--ease-standard),
+    color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard),
+    box-shadow var(--duration-state) var(--ease-standard),
+    opacity var(--duration-state) var(--ease-standard);
+}
+
+.uds-btn:focus {
+  outline: none;
+}
+
+.uds-btn:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.uds-btn:hover:not(:disabled):not([data-pending="true"]) {
+  background-color: var(--uds-btn-hover-bg);
+  color: var(--uds-btn-hover-fg);
+}
+
+.uds-btn:active:not(:disabled):not([data-pending="true"]) {
+  background-color: var(--uds-btn-active-bg);
+}
+
+.uds-btn:disabled,
+.uds-btn[aria-disabled="true"],
+.uds-btn[data-pending="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Variants */
+.uds-btn--primary {
+  --uds-btn-bg: var(--primary);
+  --uds-btn-fg: var(--primary-foreground);
+  --uds-btn-border: transparent;
+  --uds-btn-hover-bg: var(--primary-hover);
+  --uds-btn-hover-fg: var(--primary-foreground);
+  --uds-btn-active-bg: var(--primary-hover);
+}
+
+.uds-btn--secondary,
+.uds-btn--outline {
+  --uds-btn-bg: var(--card);
+  --uds-btn-fg: var(--foreground);
+  --uds-btn-border: var(--border);
+  --uds-btn-hover-bg: var(--fill-muted);
+  --uds-btn-hover-fg: var(--foreground);
+  --uds-btn-active-bg: var(--fill-muted);
+}
+
+.uds-btn--ghost {
+  --uds-btn-bg: transparent;
+  --uds-btn-fg: var(--foreground);
+  --uds-btn-border: transparent;
+  --uds-btn-hover-bg: var(--fill-muted);
+  --uds-btn-hover-fg: var(--foreground);
+  --uds-btn-active-bg: var(--fill-muted);
+}
+
+.uds-btn--destructive {
+  --uds-btn-bg: var(--destructive);
+  --uds-btn-fg: var(--destructive-foreground);
+  --uds-btn-border: transparent;
+  --uds-btn-hover-bg: color-mix(in oklch, var(--destructive) 88%, black);
+  --uds-btn-hover-fg: var(--destructive-foreground);
+  --uds-btn-active-bg: color-mix(in oklch, var(--destructive) 80%, black);
+}
+
+/* Sizes */
+.uds-btn--sm {
+  --uds-btn-height: var(--control-sm);
+  --uds-btn-px: var(--space-3);
+  --uds-btn-fs: 0.8125rem;
+}
+
+.uds-btn--md {
+  --uds-btn-height: var(--control-md);
+  --uds-btn-px: var(--space-4);
+  --uds-btn-fs: 0.875rem;
+}
+
+.uds-btn--lg {
+  --uds-btn-height: var(--control-lg);
+  --uds-btn-px: var(--space-6);
+  --uds-btn-fs: 1rem;
+}
+
+/* Icon-only affordance */
+.uds-btn--icon {
+  --uds-btn-px: 0;
+  width: var(--uds-btn-height);
+  padding: 0;
+}

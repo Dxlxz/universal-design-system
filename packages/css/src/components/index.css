@@ -1,0 +1,10 @@
+/**
+ * UDS .uds-* component kit (v1)
+ * BEM: .uds-{block} / .uds-{block}--{modifier}
+ */
+@import "./button.css";
+@import "./input.css";
+@import "./textarea.css";
+@import "./card.css";
+@import "./badge.css";
+@import "./alert.css";

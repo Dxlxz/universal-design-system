@@ -1,0 +1,4 @@
+/**
+ * Re-export of @uds/tokens SSOT — do not duplicate token definitions here (KD-34).
+ */
+@import "@uds/tokens/tokens.css";

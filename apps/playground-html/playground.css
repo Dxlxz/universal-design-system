@@ -1,0 +1,10 @@
+/**
+ * Playground entry — relative imports so a static server (or file open with
+ * a simple HTTP server) can load CSS without a bundler resolving package names.
+ * Product apps should prefer `@import "@uds/css"` via their build tool.
+ */
+@import "../../packages/tokens/src/tokens.css";
+@import "../../packages/css/src/foundation/index.css";
+@import "../../packages/css/src/motion/index.css";
+@import "../../packages/css/src/components/index.css";
+@import "../../packages/css/src/themes/default.css";

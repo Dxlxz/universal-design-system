@@ -1,0 +1,34 @@
+{
+  "name": "universal-design-system",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Full-Stack Universal Design System — FE runtime (@uds/* tokens/CSS/React), backend patterns & decisions, multi-POV team docs, AI-first anti-slop. Simple. Optimal. No hidden debt.",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "verify": "pnpm run test:tokens && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "test:tokens": "node packages/tokens/test/required-vars.test.mjs",
+    "playground:html": "pnpm --filter @uds/playground-html dev",
+    "playground:vite": "pnpm --filter @uds/playground-vite dev",
+    "dev:vite": "pnpm --filter @uds/playground-vite dev",
+    "dev:html": "pnpm --filter @uds/playground-html dev",
+    "dev:storybook": "pnpm --filter @uds/storybook dev",
+    "dev:next": "pnpm --filter @uds/playground-next dev",
+    "dev:api": "pnpm --filter @uds/api dev",
+    "dev:worker": "pnpm --filter @uds/worker dev",
+    "day1": "node scripts/dev-day1.mjs",
+    "smoke:api": "node scripts/smoke-api.mjs",
+    "smoke:api:ci": "node scripts/smoke-api-oneshot.mjs"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

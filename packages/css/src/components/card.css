@@ -1,0 +1,73 @@
+/* ─── Card ───────────────────────────────────────────────────────────── */
+
+.uds-card {
+  box-sizing: border-box;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: none;
+}
+
+.uds-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.uds-card__title {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--card-foreground);
+  margin: 0;
+}
+
+.uds-card__description {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.uds-card__body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--card-foreground);
+}
+
+.uds-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.uds-card--interactive {
+  cursor: pointer;
+  transition:
+    border-color var(--duration-state) var(--ease-standard),
+    box-shadow var(--duration-state) var(--ease-standard),
+    background-color var(--duration-state) var(--ease-standard);
+}
+
+.uds-card--interactive:hover {
+  border-color: color-mix(in oklch, var(--border) 60%, var(--foreground));
+  box-shadow: var(--shadow-raised);
+}
+
+.uds-card--interactive:focus {
+  outline: none;
+}
+
+.uds-card--interactive:focus-visible {
+  box-shadow: var(--focus-ring);
+}

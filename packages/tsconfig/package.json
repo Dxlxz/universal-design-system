@@ -1,0 +1,16 @@
+{
+  "name": "@uds/tsconfig",
+  "version": "0.1.0",
+  "description": "Shared TypeScript configs for UDS packages",
+  "license": "MIT",
+  "files": [
+    "base.json",
+    "react-library.json",
+    "node.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./react-library.json": "./react-library.json",
+    "./node.json": "./node.json"
+  }
+}
