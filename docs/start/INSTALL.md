@@ -1,11 +1,27 @@
 # Install UDS into an app
 
-You are **inside** the Universal Design System folder (the one folder you pulled).  
-Apps can live **in this repo** (`apps/*`) or in another repo that depends on `@uds/*`.
+**SSOT repo:** https://github.com/Dxlxz/universal-design-system (clone whole folder).  
+**Overview:** [`../guides/consume-overview.md`](../guides/consume-overview.md)
+
+Apps live **in your product** (usual) or under this monorepo’s `apps/*` while building UDS.
+
+| Where is the app? | Install style |
+|-------------------|---------------|
+| Outside this repo ⭐ | `pnpm add @uds/*` or path/workspace link + agents → this clone |
+| Inside monorepo | `workspace:*` |
+| CSS-only / Vue / Svelte | `@uds/css` only — no `@uds/react` without TW v4 |
+
+```mermaid
+flowchart LR
+  UDS[UDS clone SSOT] --> Agents[AGENTS.md]
+  UDS --> Pkg["@uds/css + react"]
+  Pkg --> App[Your app]
+  Agents -.-> App
+```
 
 ---
 
-## A) App inside this monorepo (recommended while developing UDS)
+## A) App inside this monorepo (while developing UDS)
 
 ```json
 // apps/my-app/package.json
