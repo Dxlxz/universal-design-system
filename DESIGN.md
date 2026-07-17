@@ -140,7 +140,7 @@ Carbon, Atlassian, Spectrum 2, Material 3, Fluent 2, Pajamas, shadcn + Radix, Li
 3. **React + Tailwind v4 adapter** (owned shadcn-style facade) as first-class MVP.
 4. **Multi-stack path (honest):** Vue/Svelte/CSS-in-JS use same tokens + visual rules via docs/recipes in v1; full ports later.
 5. **AI-first consumption**: agents read one entrypoint and build correct UI.
-6. **Four consume modes**: monorepo/submodule, npm packages, copy-paste CLI, theme packs.
+6. **Consume modes (⭐ reference first)**: clone this repo as SSOT · product installs `@uds/*` (workspace or npm) · optional demos (`pnpm day1`) · git submodule ⚠️ only if needed · avoid copy-paste drift.
 7. **Phased extractability** from NDOS without product domain leakage.
 8. **Governance**: semver, deprecation, contribution, PR checklist, a11y gates, **naming/standardization/normalization** SSOT.
 9. **Documented personality defaults** (authority-modern) with alternate personas via CSS theme files.

@@ -16,6 +16,8 @@
 | **This folder** | Product **system** architecture, C4 conventions, ADR index |
 | **Naming · modules · version** | [`../guides/naming-standardization-versioning-playbook.md`](../guides/naming-standardization-versioning-playbook.md) · [`../guides/consistency-phases-modules-playbook.md`](../guides/consistency-phases-modules-playbook.md) · [`../governance/versioning.md`](../governance/versioning.md) |
 | **Default SaaS C4** | [`c4-default-saas.md`](./c4-default-saas.md) |
+| **How to consume UDS** | [`../guides/consume-overview.md`](../guides/consume-overview.md) |
+| **Package pipeline** | [`../design/how-it-works.md`](../design/how-it-works.md) |
 
 **Hard rules (non-negotiable):**
 
@@ -23,17 +25,23 @@
 2. **Modular monolith default** — one deploy unit + optional workers until a measured force requires extract.  
 3. **Server truth** — authz, tenancy, entitlements enforced on the backend; UI only reflects.  
 4. **No `@uds/server`** — backend is docs/decisions/patterns, not a second npm design system.  
-5. **Facade only (React)** — features import `@uds/react` (or local re-exports), never raw Radix/MUI/Ant.
+5. **Facade only (React)** — features import `@uds/react` (or local re-exports), never raw Radix/MUI/Ant.  
+6. **UDS repo = reference SSOT** — product deploys your app; this monorepo’s `apps/*` are demos ([consume overview](../guides/consume-overview.md)).
 
 ---
 
 ## End-to-end product shape
 
-Default Full-Stack UDS product: **UDS client** talks to a **typed API**, which owns **Postgres**, enqueues **workers**, receives/sends **webhooks**, and emits **observability** signals. Workers and webhooks are **entrypoints into the same modules** — not a second business-logic repo.
+Default Full-Stack UDS product: **your app** uses **UDS packages** for chrome, talks to **your typed API**, which owns **Postgres**, enqueues **workers**, receives/sends **webhooks**, and emits **observability** signals. Workers and webhooks are **entrypoints into the same modules** — not a second business-logic repo.
 
 ```mermaid
 flowchart LR
-  subgraph Client["Client (UDS)"]
+  subgraph UDSRepo["UDS repo - not the deployable product"]
+    PKG["@uds/* packages"]
+    POL["AGENTS + docs/backend"]
+  end
+
+  subgraph Client["Client - your deploy"]
     UI["@uds/react / .uds-*"]
     TQ["TanStack Query"]
     UI --> TQ
@@ -43,7 +51,7 @@ flowchart LR
     CDN["Static / CDN / WAF"]
   end
 
-  subgraph API["API (modular monolith)"]
+  subgraph API["API modular monolith - your deploy"]
     HTTP["Hono / Fastify / tRPC / REST"]
     MOD["Modules<br/>identity · billing · domain"]
     HTTP --> MOD
@@ -70,6 +78,9 @@ flowchart LR
     OTEL["OTel traces optional"]
   end
 
+  PKG --> UI
+  POL -.->|patterns| MOD
+  POL -.->|AppError codes| HTTP
   UI --> CDN
   TQ -->|"JSON only"| HTTP
   MOD --> PG
@@ -87,6 +98,12 @@ flowchart LR
   HTTP -.-> OTEL
   W -.-> OTEL
 ```
+
+| Box | Deployed as product? |
+|-----|----------------------|
+| Client + API + workers + data | **Yes** — your app |
+| UDS packages | As **dependencies** |
+| UDS playgrounds / `apps/api` demo | **No** — learn/CI only |
 
 ### Request path (happy + failure)
 
@@ -156,6 +173,7 @@ flowchart TD
 | Doc | Purpose |
 |-----|---------|
 | **[README.md](./README.md)** (this file) | E2E shape, team-size picker, research index, hard rules |
+| **[c4-default-saas.md](./c4-default-saas.md)** | Default SaaS C4 — UDS as package dependency, not host app |
 | **[c4-and-diagram-conventions.md](./c4-and-diagram-conventions.md)** | C4 L1–L3, Mermaid templates, colors/labels, when to use which diagram |
 | **[adr-index.md](./adr-index.md)** | How to write ADRs; Decision block vs ADR; index of known ADRs |
 

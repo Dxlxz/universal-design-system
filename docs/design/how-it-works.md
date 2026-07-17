@@ -1,6 +1,11 @@
 # How UDS layers fit together
 
-## Pipeline
+**Motto:** *Simple. Optimal. No hidden debt.*  
+**Consume model:** Your **product** depends on packages + agents/docs as **reference** — see [`../guides/consume-overview.md`](../guides/consume-overview.md).
+
+---
+
+## Package pipeline
 
 ```mermaid
 flowchart TB
@@ -23,10 +28,15 @@ flowchart TB
     TP["themes/* → packages/css/src/themes"]
   end
 
-  subgraph Apps["Consumers"]
-    HTML["playground-html / plain HTML"]
+  subgraph Product["Your product app"]
+    HTML["HTML / CSS-only"]
     NEXT["Next / Vite React"]
-    VUE["Vue / Svelte (CSS only)"]
+    VUE["Vue / Svelte CSS only"]
+  end
+
+  subgraph Demos["This repo demos only"]
+    PV["playground-vite"]
+    API["apps/api"]
   end
 
   T --> C
@@ -38,16 +48,57 @@ flowchart TB
   C --> VUE
   C --> NEXT
   R --> NEXT
-  A -.->|agents read| Apps
+  A -.->|agents read SSOT| Product
+  R --> PV
+  C --> PV
+  PV -->|/api proxy day1| API
 ```
+
+---
+
+## Reference vs product (who runs what)
+
+```mermaid
+flowchart LR
+  subgraph UDSRepo["UDS GitHub repo"]
+    PKG["@uds/* packages"]
+    POL["agents + docs"]
+    DEM["apps/* demos"]
+  end
+
+  subgraph YourApp["Your product"]
+    APP["Application code"]
+    UI["UI via @uds/react or .uds-*"]
+    BE["Your API<br/>docs/backend patterns"]
+  end
+
+  PKG --> UI
+  POL -.->|policy| APP
+  DEM -.->|optional learn| Human[Human / CI]
+  APP --> UI
+  APP --> BE
+  UI -->|"JSON only"| BE
+```
+
+| Layer | Runs in product? | In UDS demos? |
+|-------|------------------|---------------|
+| `@uds/tokens` / `@uds/css` | Yes | Yes |
+| `@uds/react` | Yes (React+TW4) | playground-vite / next / storybook |
+| Your domain API | **Your** deploy | `apps/api` is **reference only** |
+| AGENTS / CHEATSHEET | Agents read from UDS clone | Same |
+
+---
 
 ## Data flow (one sentence each)
 
 1. **Tokens** define primitives and semantic CSS variables (`--background`, `--primary`, `--status-danger`, `--uds-radius-*`, fonts, motion).
 2. **CSS package** imports tokens, then foundation (body, type roles, spacing), motion, `.uds-*` components, and default theme.
-3. **Tailwind bridge** exposes the same semantics as utilities (`bg-background`, `text-primary`, `rounded-md` → radius tokens) without circular `var()` loops.
-4. **React facade** (when shipped) composes Radix + CVA classes that align with `.uds-*` names; features never import raw Radix.
+3. **Tailwind bridge** exposes the same semantics as utilities without circular `var()` loops.
+4. **React facade** composes Radix + CVA; features never import raw Radix/MUI/Ant.
 5. **Themes** override only brand surface (`--brand-*` / `--brand-h`) or persona radius/shadows; status stays fixed.
+6. **APIs** return JSON + stable error codes (`@uds/validation`); presentation stays on the client.
+
+---
 
 ## File map (runtime)
 
@@ -55,21 +106,54 @@ flowchart TB
 |---------|------|
 | Token SSOT | `packages/tokens/src/tokens.css` |
 | CSS entry | `packages/css/src/index.css` |
-| Token re-export | `packages/css/src/tokens.css` → `@uds/tokens/tokens.css` |
-| Components | `packages/css/src/components/*.css` |
+| Token re-export | `packages/css/src/tokens.css` → `@uds/tokens` |
+| Components CSS | `packages/css/src/components/*.css` |
 | Themes (built) | `packages/css/src/themes/**` |
-| Theme authoring SSOT | `themes/**` |
+| Theme authoring | `themes/**` |
 | Tailwind bridge | `packages/tailwind/src/theme-inline.css` |
+| React facade | `packages/react/src/**` |
+| Validation / AppError | `packages/validation` |
 | Shared TS configs | `packages/tsconfig/*` |
-| HTML demo | `apps/playground-html/` |
+| Day-one UI demo | `apps/playground-vite` |
+| Day-one API demo | `apps/api` |
+
+---
+
+## Day-one demo path (optional)
+
+```mermaid
+sequenceDiagram
+  participant Dev as Developer
+  participant Vite as playground-vite
+  participant Proxy as /api proxy
+  participant API as apps/api
+
+  Dev->>Dev: pnpm day1
+  Dev->>Vite: Open :5173 Full-stack slice
+  Vite->>Proxy: fetch /api/v1/items
+  Proxy->>API: /v1/items
+  API-->>Vite: JSON data or error code
+  Vite->>Vite: Skeleton / Empty / Alert / list
+```
+
+| Command | Purpose |
+|---------|---------|
+| `pnpm day1` | API + Vite |
+| `pnpm smoke:api:ci` | CI smoke |
+| `pnpm run verify` | Full monorepo gate |
+
+---
 
 ## Golden contract
 
-`packages/tokens/test/fixtures/required-vars.json` lists locked variables. Test:
+`packages/tokens/test/fixtures/required-vars.json` lists locked variables.
 
 ```bash
 node packages/tokens/test/required-vars.test.mjs
+# or: pnpm run test:tokens
 ```
+
+---
 
 ## Conflict order (short)
 
@@ -79,4 +163,4 @@ node packages/tokens/test/required-vars.test.mjs
 4. `DESIGN.md` architecture  
 5. Research notes — evidence only  
 
-Full detail: [`agents/CONFLICT-ORDER.md`](../../agents/CONFLICT-ORDER.md).
+Full: [`agents/CONFLICT-ORDER.md`](../../agents/CONFLICT-ORDER.md)

@@ -1,5 +1,5 @@
 # Universal Design System
-> One folder containing Full-Stack UDS: packages (@uds/*), agents, docs, and apps. AI- and human-readable. Motto: Simple. Optimal. No hidden debt. Optimal = right-sized. Pressed: consistency + reusability. Laws/standards/books: docs/research/top-frontend-laws-rules-books-2026.md.
+> One folder containing Full-Stack UDS: packages (@uds/*), agents, docs, and apps. Primary use: REFERENCE SSOT + install @uds/* into your product (apps/* are demos only). Motto: Simple. Optimal. No hidden debt. Consume: docs/guides/consume-overview.md. Day1 demos optional: pnpm day1.
 
 ## Start (humans + agents)
 - [README.md](README.md): This folder is UDS; map and commands
@@ -8,8 +8,11 @@
 - [docs/start/INSTALL.md](docs/start/INSTALL.md): Package + CSS install
 - [docs/start/GREENFIELD.md](docs/start/GREENFIELD.md): New app
 - [docs/start/BROWNFIELD.md](docs/start/BROWNFIELD.md): Existing app migration
-- [docs/guides/DAY1.md](docs/guides/DAY1.md): Pull → pnpm day1 → live UI+API
+- [docs/guides/consume-overview.md](docs/guides/consume-overview.md): Reference vs packages vs demos (tables + mermaid)
+- [docs/guides/DAY1.md](docs/guides/DAY1.md): Optional pnpm day1 demos
 - [docs/guides/golden-path-fullstack.md](docs/guides/golden-path-fullstack.md): Prove full-stack slice
+- [docs/design/how-it-works.md](docs/design/how-it-works.md): Package pipeline mermaid
+- [docs/architecture/c4-default-saas.md](docs/architecture/c4-default-saas.md): Product C4
 - [docs/glossary.md](docs/glossary.md): Vocabulary
 - [docs/faq.md](docs/faq.md): FAQ
 - [AGENTS.md](AGENTS.md): Coding agent contract (read first for code)

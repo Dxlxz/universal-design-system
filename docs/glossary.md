@@ -46,5 +46,8 @@
 | **Verify** | `pnpm run verify` — tokens → lint → typecheck → test → build |
 | **Laws card** | Fitts · Hick · Jakob · Nielsen · WCAG — `agents/LAWS-CHEATCARD.md` |
 | **Golden path** | One full-stack slice: API + UI + async states + verify — [`guides/golden-path-fullstack.md`](./guides/golden-path-fullstack.md) |
+| **Reference use** | Clone UDS as SSOT; product lives elsewhere; install `@uds/*` — [`guides/consume-overview.md`](./guides/consume-overview.md) |
+| **Day1** | Optional `pnpm day1` demos (Vite + API) — not required for reference use |
+| **SSOT repo** | https://github.com/Dxlxz/universal-design-system |
 
 **Related:** [FAQ](./faq.md) · [INDEX](./INDEX.md) · [STRUCTURE](./STRUCTURE.md)

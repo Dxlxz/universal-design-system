@@ -3,85 +3,84 @@
 When you pull **Universal Design System**, you get **this folder**.  
 All of UDS lives **inside** it. There is no second “kit” to copy.
 
+**GitHub:** https://github.com/Dxlxz/universal-design-system  
+**Primary use:** **Reference SSOT** + `@uds/*` in *your* product — not host production inside demos.  
+**Consume overview:** [`guides/consume-overview.md`](./guides/consume-overview.md)
+
+```mermaid
+flowchart TB
+  subgraph Repo["This repository"]
+    PKG["packages/ → @uds/*"]
+    AGT["agents/ + AGENTS.md"]
+    DOC["docs/"]
+    DEM["apps/ demos only"]
+  end
+  Product[Your product app]
+  PKG --> Product
+  AGT -.->|policy| Product
+  DOC -.->|guides| Product
+  DEM -.->|optional pnpm day1| Learn[Learn / CI]
+```
+
 ```text
-Universal Design System/          ← YOU PULLED THIS ONE FOLDER
+Universal Design System/          ← clone THIS whole repo
 │
-├── README.md                     Start
+├── README.md                     GitHub door — reference-first
 ├── AGENTS.md                     AI agents (read first for UI/API work)
 ├── DESIGN.md                     Architecture plan
-├── CONTRIBUTING.md               → docs/governance/contributing
-├── SECURITY.md                   Vulnerability reporting
+├── CONTRIBUTING.md · SECURITY.md
 ├── package.json                  pnpm monorepo root
-├── pnpm-workspace.yaml
-├── turbo.json
+├── pnpm-workspace.yaml · turbo.json
 │
-├── packages/                     Runtime @uds/* (the design system code)
-│   ├── tokens/                   OKLCH CSS variables SSOT
-│   ├── css/                      Foundation, .uds-*, themes
-│   ├── tailwind/                 TW v4 @theme bridge
-│   ├── react/                    Facade components
-│   ├── cli/                      uds init / check
-│   ├── validation/               Shared Zod + AppError
-│   ├── eslint-config/
-│   └── tsconfig/
+├── packages/                     Runtime @uds/* (product dependencies)
+│   ├── tokens/ · css/ · tailwind/ · react/
+│   ├── validation/ · cli/ · eslint-config/ · tsconfig/
 │
-├── apps/                         Runnable demos + reference backends
-│   ├── playground-vite/
-│   ├── playground-next/
-│   ├── playground-html/
-│   ├── storybook/
-│   ├── api/                      Hono reference API
-│   └── worker/                   Job runner demo
+├── apps/                         Demos only — not your production host
+│   ├── playground-vite/          ★ day1 UI + /api proxy
+│   ├── playground-next/ · playground-html/ · storybook/
+│   ├── api/                      Reference Hono API
+│   └── worker/                   Job demo
 │
-├── agents/                       Agent contract (rules, decisions, bans)
-│   ├── decisions/                UI/UX/stack cheatsheets · hci.md law-tagged
-│   ├── LAWS-CHEATCARD.md         ★ Fitts · Hick · Jakob · Nielsen · WCAG
-│   ├── PR-CHECKLIST-UI.md
-│   ├── PR-CHECKLIST-FULLSTACK.md
-│   ├── RULES.md
-│   ├── BANNED-PATTERNS.md
-│   └── …
-│
-├── docs/                         All knowledge
-│   ├── INDEX.md                  ★ Master index
-│   ├── STRUCTURE.md              This file
-│   ├── glossary.md · faq.md
-│   ├── start/                    ★ INSTALL · GREENFIELD · BROWNFIELD
-│   ├── design/                   Tokens, a11y, anti-slop, consistency, reusability
-│   ├── guides/                   FE how-tos
-│   ├── backend/                  Backend decisions + guides + research
-│   ├── research/                 Top-10 landscape + docs styles + naming + agent skills
-│   ├── architecture/             System architecture
-│   ├── team/                     Roles, multi-POV
-│   └── governance/               Contributing · versioning (SemVer)
-├── llms.txt                      ★ LLM/agent doc map (2026 standard)
-│
-├── scripts/                      Factory tooling (sync, etc.)
-├── themes/                       Authoring notes (runtime themes in packages/css)
-├── extensions/                   Optional product extensions (empty/README)
-├── .github/workflows/            CI
-└── .grok/skills/                 Agent skills (uds-*)
+├── agents/                       Rules, decisions, checklists, LAWS-CHEATCARD
+├── docs/                         start · design · guides · backend · research · team
+├── llms.txt
+├── scripts/                      day1 · smoke-api · …
+├── themes/                       Authoring → packages/css themes
+├── .github/                      CI · PR template · CODEOWNERS
+└── .grok/skills/                 uds-* agent skills
 ```
 
 ## Where to go
 
 | Need | Path |
 |------|------|
-| First steps | [`docs/start/`](./start/) |
+| **How to consume (reference vs packages)** | [`guides/consume-overview.md`](./guides/consume-overview.md) |
+| First steps | [`start/`](./start/) |
 | Packages | `packages/*` |
-| Try UI | `pnpm dev:vite` / `dev:next` / `dev:storybook` |
-| Try API | `pnpm dev:api` |
+| Day one demos | `pnpm day1` · [`guides/DAY1.md`](./guides/DAY1.md) |
+| Try UI only | `pnpm dev:vite` / `dev:next` / `dev:storybook` |
+| Try API only | `pnpm dev:api` |
 | Agent rules | `AGENTS.md` + `agents/` |
-| Backend | `docs/backend/README.md` |
-| Research | `docs/research/README.md` |
-| Consistency · phases · modules | `docs/research/top-consistency-phases-modules-2026.md` · playbook `docs/guides/consistency-phases-modules-playbook.md` |
-| Naming · version · docs standards | `docs/research/top-naming-standardization-versioning-docs-2026.md` · playbook `docs/guides/naming-standardization-versioning-playbook.md` · `docs/governance/versioning.md` |
-| Day one | `pnpm day1` · `docs/guides/DAY1.md` |
-| Golden path | `docs/guides/golden-path-fullstack.md` |
-| Glossary / FAQ | `docs/glossary.md` · `docs/faq.md` |
-| Default C4 | `docs/architecture/c4-default-saas.md` |
+| Backend patterns | [`backend/README.md`](./backend/README.md) |
+| Research | [`research/README.md`](./research/README.md) |
+| Consistency · phases · modules | research + [`guides/consistency-phases-modules-playbook.md`](./guides/consistency-phases-modules-playbook.md) |
+| Naming · version | playbook + [`governance/versioning.md`](./governance/versioning.md) |
+| Product C4 | [`architecture/c4-default-saas.md`](./architecture/c4-default-saas.md) |
+| Package pipeline | [`design/how-it-works.md`](./design/how-it-works.md) |
+| Glossary / FAQ | [`glossary.md`](./glossary.md) · [`faq.md`](./faq.md) |
+
+## Roles of top-level areas
+
+| Area | Product dependency? | Role |
+|------|---------------------|------|
+| `packages/` | **Yes** | Install `@uds/*` |
+| `agents/` + `AGENTS.md` | **Yes (read)** | Agent / human policy |
+| `docs/` | **Yes (read)** | How-to + research |
+| `apps/` | **No** | Demos / reference only |
+| `scripts/` | Factory | day1, smoke, tooling |
 
 ## Not a second copy
 
 Do **not** look for a nested “pull only this subfolder.”  
-**The repository directory itself is the product.**
+**The repository directory itself is the SSOT.** Your **product** still lives in your app repo (or optional `apps/my-app`).

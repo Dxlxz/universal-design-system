@@ -19,7 +19,7 @@ How-to guides for **Universal Design System** — pull-and-use tokens, CSS, Tail
 
 | You are… | Path |
 |----------|------|
-| **New to UDS** | **[`DAY1.md`](./DAY1.md)** (`pnpm day1`) → [`golden-path-fullstack.md`](./golden-path-fullstack.md) → [`greenfield-app.md`](./greenfield-app.md) |
+| **New to UDS** | **[`consume-overview.md`](./consume-overview.md)** → install packages → optional [`DAY1.md`](./DAY1.md) demos → [`greenfield-app.md`](./greenfield-app.md) |
 | **Glossary / FAQ** | [`../glossary.md`](../glossary.md) · [`../faq.md`](../faq.md) |
 | **Wiring Vite + React + TW4** | [`vite-react-uds.md`](./vite-react-uds.md) · reference: `apps/playground-vite` |
 | **Wiring Next.js App Router** | [`nextjs-uds.md`](./nextjs-uds.md) · reference: `apps/playground-next` |
@@ -49,7 +49,8 @@ When a design or stack choice appears: open the matching `agents/decisions/*.md`
 | Guide | Job |
 |-------|-----|
 | [`tips-and-tricks.md`](./tips-and-tricks.md) | Scannable power-user tips (agents + humans) |
-| [`DAY1.md`](./DAY1.md) | **Pull → `pnpm day1` → live full-stack slice** |
+| [`consume-overview.md`](./consume-overview.md) | **Reference vs packages vs demos** — tables + mermaid |
+| [`DAY1.md`](./DAY1.md) | **Optional** `pnpm day1` live full-stack demo |
 | [`golden-path-fullstack.md`](./golden-path-fullstack.md) | **Prove** API + UDS UI + async trio + verify in one sitting |
 | [`release-dry-run.md`](./release-dry-run.md) | Changesets version dry-run without laptop-publish habit |
 | [`greenfield-app.md`](./greenfield-app.md) | Full playbook: choose stack → scaffold → consume → theme → first screens → verify |

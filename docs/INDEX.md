@@ -17,8 +17,11 @@
 | [glossary.md](./glossary.md) | Vocabulary SSOT |
 | [faq.md](./faq.md) | FAQ |
 | [start/README.md](./start/README.md) | Install · greenfield · brownfield |
-| [guides/DAY1.md](./guides/DAY1.md) | **`pnpm day1` — pull and use** |
+| [guides/consume-overview.md](./guides/consume-overview.md) | **Reference vs packages vs demos** (tables + mermaid) |
+| [guides/DAY1.md](./guides/DAY1.md) | **Optional demos** — `pnpm day1` |
 | [guides/golden-path-fullstack.md](./guides/golden-path-fullstack.md) | **Prove full-stack in one sitting** |
+| [design/how-it-works.md](./design/how-it-works.md) | Package pipeline mermaid |
+| [architecture/c4-default-saas.md](./architecture/c4-default-saas.md) | Product C4 (UDS as dependency) |
 
 ---
 

@@ -8,7 +8,13 @@
 ## Start
 
 ### What do I pull?
-**This whole folder** (the repository). There is no nested mini-kit.
+**This whole repository** (https://github.com/Dxlxz/universal-design-system). There is no nested mini-kit.
+
+### Do I run my product inside this repo?
+**Usually no.** Primary use is **reference** + install `@uds/*` into **your** product app. Playgrounds (`apps/*`) are demos. See [`guides/consume-overview.md`](./guides/consume-overview.md).
+
+### Do I need `pnpm day1` every day?
+**No.** Day1 proves demos. Reference/product work only needs the clone + packages + agents.
 
 ### Greenfield or brownfield?
 | New product | Existing UI |

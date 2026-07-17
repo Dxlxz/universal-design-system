@@ -189,14 +189,18 @@ See architecture patterns: modular monolith ⭐, outbox for cross-module side ef
 
 ## Consume UDS (how the product gets the system)
 
+**Canonical overview + mermaid:** [`../guides/consume-overview.md`](../guides/consume-overview.md) · remote https://github.com/Dxlxz/universal-design-system
+
 | # | Mode | How | When | Debt | UDS stance |
 |---|------|-----|------|------|------------|
-| **1** | **This monorepo** (`apps/*` + `workspace:*`) | Product lives inside UDS folder | Building UDS + product together | Low | ⭐ **Dev default** |
-| **2** | **npm / GitHub Packages** `@uds/*` | Versioned packages | Multiple repos, stable consume | Low | ⭐ **Multi-repo default** |
+| **0** | **Reference clone ⭐** | Clone whole UDS; agents → `AGENTS.md`; product installs packages | Default product teams | Low | ⭐ **Product default** |
+| **1** | **This monorepo** (`apps/*` + `workspace:*`) | Product lives inside UDS folder | Building UDS + product together | Low | ⭐ Optional co-locate |
+| **2** | **npm / GitHub Packages** `@uds/*` | Versioned packages | Multiple repos, stable consume | Low | ⭐ **Multi-repo packages** |
 | **3** | **Git submodule** of whole UDS | `git submodule add … uds` | Need docs+agents+packages source pinned | **Med–High** | ⚠️ Only if you maintain UDS |
 | **4** | **Git subtree** | Vendored history slice | Rare | Med | Optional |
 | **5** | **Copy paste packages** | Manual vendor | Emergency | **High** | Avoid |
 | **6** | **Sparse checkout** | Clone only some paths | Advanced | Med | Optional |
+| **Demos** | `pnpm day1` | Vite + reference API | Learn / CI proof | Low | Optional — not production host |
 
 ## Git submodule — honest take
 

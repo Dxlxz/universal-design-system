@@ -3,7 +3,9 @@
 Read this file **before** writing UI **or** API/product-backend work.
 
 **This repository is the one UDS folder** — everything is inside it (`packages/`, `agents/`, `docs/`, `apps/`).  
-**Day one:** `pnpm install` → `pnpm day1` → http://127.0.0.1:5173 (Full-stack slice) · guide [`docs/guides/DAY1.md`](./docs/guides/DAY1.md)
+**This repo is the SSOT reference** (https://github.com/Dxlxz/universal-design-system). Product apps **consume** `@uds/*` + this policy — they are not required to live inside playgrounds.  
+**Consume diagrams:** [`docs/guides/consume-overview.md`](./docs/guides/consume-overview.md)  
+**Optional demos:** `pnpm day1` → http://127.0.0.1:5173 · [`docs/guides/DAY1.md`](./docs/guides/DAY1.md)
 
 Start: [`docs/start/`](./docs/start/) · **golden path:** [`docs/guides/golden-path-fullstack.md`](./docs/guides/golden-path-fullstack.md) · glossary: [`docs/glossary.md`](./docs/glossary.md) · FAQ: [`docs/faq.md`](./docs/faq.md) · map: [`docs/STRUCTURE.md`](./docs/STRUCTURE.md) · master index: [`docs/INDEX.md`](./docs/INDEX.md) · LLM map: [`llms.txt`](./llms.txt).
 

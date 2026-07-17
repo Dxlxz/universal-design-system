@@ -144,18 +144,32 @@ src/
 
 ## 4. Submodules & consume (pick one)
 
+**Full diagrams:** [`consume-overview.md`](./consume-overview.md)  
+**Remote:** https://github.com/Dxlxz/universal-design-system
+
 | Situation | Pick ⭐ | Avoid |
 |-----------|--------|--------|
-| Product **in** this monorepo | `workspace:*` | Submodule of self |
-| Product **outside**, packages published | `pnpm add @uds/*` | Copy-paste packages |
+| **Default product use** | Clone UDS as **reference** + install `@uds/*` into product | Host production in playgrounds |
+| Product **in** this monorepo | `workspace:*` under `apps/` | Submodule of self |
+| Product **outside** | `pnpm add @uds/*` (or path/workspace link) | Copy-paste packages that drift |
 | Org owns UDS, wants source pin | Git submodule **or** monorepo | Submodule **and** npm dual versions |
-| Only need agent policy in product | Point agents at UDS clone path / publish docs | Nested full monorepo always |
+| Only need agent policy | Point agents at UDS clone `AGENTS.md` | Nested full monorepo always |
+
+```mermaid
+flowchart TD
+  Q{Where is product?}
+  Q -->|Separate repo| REF[Clone UDS reference ⭐]
+  REF --> PKG[Install @uds/*]
+  REF --> AGT[Agents → UDS AGENTS.md]
+  Q -->|Inside monorepo| WS[workspace:* apps/my-app ⭐]
+  Q -->|Learn UDS only| DAY[pnpm day1 demos]
+```
 
 ### Git submodule (if you must)
 
 ```bash
-# product repo
-git submodule add <uds-remote-url> vendor/uds
+# product repo — prefer clone-alongside + npm when possible
+git submodule add https://github.com/Dxlxz/universal-design-system.git vendor/uds
 # agents: AGENTS.md path = vendor/uds/AGENTS.md
 # packages: prefer npm still, OR workspace file: links — pick one
 ```
@@ -166,12 +180,11 @@ git submodule add <uds-remote-url> vendor/uds
 ### Decision helper
 
 ```text
-One company monorepo for product+UDS?
-  YES → keep product under apps/ ⭐
-Separate product git repo?
-  YES → npm @uds/* ⭐
-  Need live UDS source for agents?
-    → clone UDS alongside OR sparse docs; avoid dual package sources
+Product outside UDS?     → reference clone + @uds/* ⭐
+Product inside monorepo? → apps/* + workspace:* ⭐
+Only need demos?         → pnpm day1
+Must pin full source?    → submodule OR monorepo (accept ops)
+Never                    → submodule AND conflicting npm @uds/*
 ```
 
 ---

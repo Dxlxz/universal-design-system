@@ -25,6 +25,23 @@ UDS is the **SSOT** (single source of truth) for how you ship UI and full-stack 
 
 There is **no `@uds/server` package**. Backend is patterns + decisions in `docs/backend/` plus a small reference API under `apps/api`.
 
+```mermaid
+flowchart LR
+  subgraph UDS["This repo — SSOT"]
+    PKG["packages @uds/*"]
+    POL["AGENTS + docs"]
+    DEM["apps demos"]
+  end
+  subgraph Product["Your product"]
+    APP["Application"]
+  end
+  PKG --> APP
+  POL -.->|reference| APP
+  DEM -.->|optional| Learn[Learn / day1]
+```
+
+Diagrams + modes: [`docs/guides/consume-overview.md`](./docs/guides/consume-overview.md) · pipeline: [`docs/design/how-it-works.md`](./docs/design/how-it-works.md)
+
 ---
 
 ## How you use it (read this)
@@ -41,6 +58,13 @@ this-repo (UDS)/            ← keep cloned beside product (or open as reference
   ├── docs/                 ← install, migrate, backend, research
   └── packages/             ← source of @uds/*
 ```
+
+| Do | Don’t |
+|----|--------|
+| Clone whole repo as SSOT | Copy three CSS files and drift |
+| Point agents at this `AGENTS.md` | Re-prompt “use Material” every chat |
+| Install `@uds/*` into **your** app | Deploy playground as production |
+| Follow CHEATSHEET ⭐ | Dual UI kits “temporarily” |
 
 - Point AI agents at **this repo’s** [`AGENTS.md`](./AGENTS.md).
 - Follow ⭐ defaults in [`agents/decisions/CHEATSHEET.md`](./agents/decisions/CHEATSHEET.md).
@@ -84,15 +108,29 @@ Details: [`docs/start/INSTALL.md`](./docs/start/INSTALL.md) · peers: [`docs/res
 
 ### 3) Optional: run the demos (prove the factory)
 
-Only if you want to **see** UI + reference API working:
+Only if you want to **see** UI + reference API working — **not** required for reference use:
 
 ```bash
 pnpm install
 pnpm day1
 ```
 
-- UI: http://127.0.0.1:5173 → **Full-stack slice** (items list/create)  
-- API: http://127.0.0.1:8787  
+```mermaid
+sequenceDiagram
+  participant Dev
+  participant UI as Vite :5173
+  participant API as API :8787
+  Dev->>Dev: pnpm day1
+  Dev->>UI: Full-stack slice
+  UI->>API: /api proxy → /v1/items
+  API-->>UI: JSON
+  UI->>UI: empty loading error list
+```
+
+| Service | URL |
+|---------|-----|
+| UI playground | http://127.0.0.1:5173 |
+| API | http://127.0.0.1:8787 |
 
 Guide: [`docs/guides/DAY1.md`](./docs/guides/DAY1.md)
 
@@ -107,6 +145,7 @@ pnpm smoke:api:ci     # API smoke (CI / one-shot)
 
 | Goal | Doc |
 |------|-----|
+| **Consume overview (diagrams)** | [`docs/guides/consume-overview.md`](./docs/guides/consume-overview.md) |
 | **New product on UDS** | [`docs/start/GREENFIELD.md`](./docs/start/GREENFIELD.md) |
 | **Migrate existing UI** | [`docs/start/BROWNFIELD.md`](./docs/start/BROWNFIELD.md) |
 | **Install packages** | [`docs/start/INSTALL.md`](./docs/start/INSTALL.md) |
