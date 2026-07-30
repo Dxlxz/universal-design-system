@@ -124,7 +124,7 @@ Primitive  →  Semantic  →  Product UI
 | teal | ~185 |
 | emerald | ~147 |
 | amber | ~75 |
-| default brand family | ~264 blue (authority-modern) |
+| base brand family | ~264 blue (current base brand; independent of persona) |
 
 **White-label at scale:** ship pack per tenant **or** generate pack from `--brand-h` + ramp recipe — still **CSS variables**, not per-button props.
 

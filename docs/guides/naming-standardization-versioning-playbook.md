@@ -162,21 +162,25 @@ See [`release-publish.md`](./release-publish.md) · [`upgrade-uds.md`](./upgrade
 
 ### Every living doc
 
-- [ ] Purpose + motto line  
-- [ ] Tables where agents must pick  
-- [ ] Links to SSOT (not copy-paste dual truth)  
-- [ ] Last updated or research date  
-- [ ] Indexed from README/research/guides/INDEX when critical  
+- [ ] Purpose + motto line
+- [ ] Primary reader, scope, status, and canonical owner are clear
+- [ ] Plain professional English; define jargon and acronyms where they first matter
+- [ ] Binding rules, defaults, exceptions, assumptions, and open questions are explicit
+- [ ] Tables where agents must pick
+- [ ] Links to SSOT (not copy-paste dual truth)
+- [ ] Reusable templates/checklists used instead of near-duplicate guidance
+- [ ] Last updated or research date
+- [ ] Indexed from README/research/guides/INDEX when critical
 
 ### Agent-facing bar
 
-- [ ] Paths stable  
-- [ ] Commands copy-pasteable  
-- [ ] ⭐ defaults explicit  
-- [ ] Bans explicit  
-- [ ] No “see Notion” as only source  
+- [ ] Paths stable
+- [ ] Commands copy-pasteable
+- [ ] ⭐ defaults explicit
+- [ ] Bans explicit
+- [ ] No “see Notion” as only source
 
-Deep style guide: [`top-documentation-styles-2026.md`](../research/top-documentation-styles-2026.md).
+**Canonical prose policy:** [`documentation-standards.md`](../governance/documentation-standards.md) · **research basis:** [`top-documentation-styles-2026.md`](../research/top-documentation-styles-2026.md).
 
 ---
 

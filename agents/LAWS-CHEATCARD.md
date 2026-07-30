@@ -102,6 +102,16 @@ Full ten → [`docs/design/nielsen-heuristics.md`](../docs/design/nielsen-heuris
 | Motion | `prefers-reduced-motion` honored; safety = 0ms |
 | Images | Meaningful img has alt; decorative empty alt |
 
+### WCAG 2.2 review add-ons (when the feature uses them)
+
+| Feature | Pass looks like |
+|---------|-----------------|
+| Sticky shell / overlay | The focused control is never fully obscured |
+| Character-key shortcut | Disabled, remappable, or active only while its control has focus |
+| Multi-step form | Previously supplied data is reused or selectable, not needlessly re-entered |
+| Live update | Exactly one appropriate `alert` or `status` announcement; no nested regions, polling spam, or auto-dismissed actionable error |
+| Drag interaction | A non-drag alternative exists |
+
 Deep → [`docs/design/wcag-checklist.md`](../docs/design/wcag-checklist.md)  
 Legal map (not advice) → research Part D
 

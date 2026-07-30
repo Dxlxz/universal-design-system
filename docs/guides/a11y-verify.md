@@ -152,8 +152,7 @@ Details: [`storybook-uds.md`](./storybook-uds.md).
 ### Unit / component: axe-core (recommended pattern)
 
 ```bash
-pnpm add -D vitest-axe axe-core
-# or @axe-core/react depending on stack
+pnpm add -D vitest-axe
 ```
 
 ```tsx
@@ -162,10 +161,10 @@ import { render } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { Button } from "@uds/react";
 
-it("Button has no serious axe violations", async () => {
+it("Button has no axe violations", async () => {
   const { container } = render(<Button>Save</Button>);
   const results = await axe(container);
-  expect(results).toHaveNoViolations();
+  expect(results.violations).toEqual([]);
 });
 ```
 

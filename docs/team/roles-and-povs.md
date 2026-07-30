@@ -23,8 +23,8 @@
 
 | Visual persona | Activation | Radius | Use |
 |----------------|------------|--------|-----|
-| **Authority-modern** (default) | `@import "@uds/css"` only | 2 / 6 / 8 px | Ops tools, dense admin, precision SaaS |
-| **Soft-SaaS** (optional) | + `@import "@uds/css/themes/soft-saas.css"` | 6 / 12 / 16 px | Friendlier app shell; **import only** (no `data-persona` in v1) |
+| Base configuration | `@import "@uds/css"` only | 2 / 6 / 8 px | Neutral compatible starter; record explicit authority-modern selection only when intended |
+| **Soft-SaaS** (reference persona) | + `@import "@uds/css/themes/soft-saas.css"` | 6 / 12 / 16 px | Friendlier app shell; **import only** (no `data-persona` in v1) |
 
 **Brand packs** (`data-brand`, `themes/brands/*`) recolor brand hue only. They are **not** visual personas and must **never** set `--status-*`.
 
@@ -92,7 +92,7 @@ Use these when a PR or RFC stalls (“whose POV wins on this axis?”).
 |------|------------|
 | Scope | Small public API, large composition space |
 | Change | Alias before hard remove; inventory always updated |
-| Debt | Dual kit = fail; soft-saas as silent default = fail |
+| Debt | Dual kit = fail; silent persona selection or a feature-local scale = fail |
 | Success | `pnpm run verify` green; Storybook = contract |
 
 ### Product designer
@@ -272,17 +272,17 @@ Every example ends with a **Decision block** shape from [`00-decision-protocol.m
 |-----|--------|
 | Brand | Friendlier cards |
 | Ops users / HCI | Dense, precise chrome |
-| DS steward | Default remains authority-modern; soft only via persona import |
+| DS steward | Use the neutral base unless product context selects a persona; never add a feature-local scale |
 
-**Resolution:** Default stays **authority-modern**. Soft-SaaS only if product intentionally imports persona CSS app-wide (or shell-wide) — never ad-hoc `rounded-2xl` in one screen.
+**Resolution:** Start from the neutral foundation when the brief is not decisive. Select authority-modern for an explicitly precision-oriented admin experience, or import Soft-SaaS when the product brief calls for it. Either choice is product-wide (or shell-wide), documented, and never implemented as one-off `rounded-2xl`.
 
 ```markdown
 ### Decision
 | Field | Value |
 |-------|--------|
-| **Pick** | Authority-modern default; soft-saas only via documented persona import if product-wide |
+| **Pick** | Neutral foundation; evaluate authority-modern only if the admin brief requires it |
 | **Domain** | Taste |
-| **Why** | Ops density; no third radius scale in feature CSS |
+| **Why** | No third radius scale in feature CSS; persona follows the product brief |
 | **Rejected** | One-off rounded-2xl — banned scale drift |
 | **Debt risk** | Low |
 | **Source table** | `agents/decisions/taste-and-feel.md` · `docs/design/personas.md` |
@@ -416,7 +416,7 @@ Full table lives in [`agents/CONFLICT-ORDER.md`](../../agents/CONFLICT-ORDER.md)
 |-------|------|
 | Package scope | `@uds/*` |
 | Registry | GitHub Packages |
-| Radius default | 2 / 6 / 8 px (authority-modern) |
+| Radius contract | Semantic `--radius-*` tokens; v1 base values are 2 / 6 / 8, while visual persona is a documented product choice |
 | Motion | 0 / ≤150 / 200 / 300 ms tiers |
 | Brand vs status | brand themable; status fixed |
 | React adapter | Tailwind v4 **required** peer |

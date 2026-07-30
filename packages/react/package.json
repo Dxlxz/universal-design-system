@@ -14,6 +14,10 @@
       "types": "./dist/icons/status.d.ts",
       "import": "./dist/icons/status.js"
     },
+    "./ui": {
+      "types": "./dist/ui.d.ts",
+      "import": "./dist/ui.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -22,14 +26,14 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "tsup && vitest run",
     "lint": "echo ok"
   },
   "peerDependencies": {
+    "@uds/css": "workspace:*",
     "react": ">=18",
     "react-dom": ">=18",
-    "tailwindcss": "^4",
-    "@uds/css": "workspace:*"
+    "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
     "@uds/css": {
@@ -62,7 +66,8 @@
     "react-dom": "^19.1.0",
     "tsup": "^8.5.0",
     "typescript": "^5.8.3",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "vitest-axe": "0.1.0"
   },
   "license": "MIT"
 }

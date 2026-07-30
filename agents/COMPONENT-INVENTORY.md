@@ -69,3 +69,17 @@ Status: `planned` | `experimental` | `stable` | `deprecated`
 ## Storybook coverage note
 
 Prefer `pnpm dev:storybook`. Missing a stable export story = gap — add under `apps/storybook/src/stories/` before calling examples “complete.”
+
+## Storybook proof — React 0.1 stable surface
+
+Each shipped React component is represented by a dedicated story or a named composition below; `ThemeProvider` is exercised by the global Storybook decorator. This is visual proof, while package tests own semantic and regression checks.
+
+| Story | Stable facade surface exercised |
+|-------|--------------------------------|
+| `Button`, `Card`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch` | Button; Card and parts; Input; Textarea; Select; Checkbox; Switch |
+| `FormControls` | Label; RadioGroup and item; Separator; composed form behavior |
+| `Dialog`, `OverlayExtras` | Dialog; Sheet; Popover; Tooltip; DropdownMenu |
+| `Heading` | Heading; Text |
+| `Alert`, `Badge` | Alert; Badge; all five opt-in status icons |
+| `Skeleton`, `EmptyState` | Skeleton; EmptyState |
+| `.storybook/preview.tsx` | ThemeProvider |

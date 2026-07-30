@@ -21,7 +21,7 @@ How to theme Universal Design System apps without inventing a second palette.
 |------|-----------|---------|---------------------|
 | **Color mode** | `.dark` on `<html>` | Semantic rebinding (`--background`, `--foreground`, …) | Status **meanings** |
 | **Brand** | Brand CSS pack + optional `data-brand` | `--brand-*`, `--brand-h`, primary that points at brand | `--status-*` |
-| **Persona** | **Import only** (soft-saas) | Radius, elevation softness | Status, random new kits |
+| **Persona** | Base import plus an optional documented persona import | Radius, elevation character | Status, random new kits |
 
 ```text
 Primitive tokens  →  Semantic tokens  →  Product UI (bg-primary, etc.)
@@ -210,13 +210,13 @@ document.documentElement.dataset.brand = "emerald";
 
 ---
 
-## Soft-SaaS persona
+## Soft-SaaS reference persona
 
 | Item | Detail |
 |------|--------|
 | Activation | **Import only** — no `data-persona` in v1 |
 | File | `@uds/css/themes/soft-saas.css` |
-| Radius | Soft: **6 / 12 / 16** (default authority-modern is **2 / 6 / 8**) |
+| Radius | **6 / 12 / 16**; the compatible base configuration is currently **2 / 6 / 8** |
 | Shadows | Softer elevation tokens |
 | Status colors | Unchanged |
 
@@ -228,7 +228,7 @@ document.documentElement.dataset.brand = "emerald";
 @import "@uds/tailwind/theme-inline.css";
 ```
 
-**Do not** make soft-saas the silent default in core without product intent. Persona ≠ brand.
+Select soft-saas only when the product persona calls for it; do not add it silently or create ad-hoc per-screen overrides. Persona ≠ brand.
 
 ---
 
@@ -318,7 +318,7 @@ Toggle with a small script on `classList` / `dataset.brand`.
 |----|-------|
 | One mode mechanism (`.dark`) monorepo-wide | Mix `.dark` + unrelated `data-theme="dark"` |
 | Brand packs for identity | Restyle `--status-*` for brand fashion |
-| Import soft-saas when product wants soft radius | Ship 6/12/16 as silent core default |
+| Import a documented persona when product context calls for it | Silently alter the core base or add a feature-local radius scale |
 | Semantic tokens in features | Hardcode hex/OKLCH per screen |
 | Status = icon + label + color | Color-only status (emoji alone) |
 | Pre-shipped packs or allowlisted vars for tenants | Remote untrusted CSS injection |

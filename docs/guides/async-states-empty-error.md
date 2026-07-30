@@ -256,6 +256,22 @@ Rules:
 
 ---
 
+## 5.1 Live-region governance
+
+Live regions are for **new, meaningful updates**. They are not a substitute for visible copy, a loading skeleton, or focus management.
+
+| Situation | Semantic | Rules |
+|-----------|----------|-------|
+| Urgent, short error requiring immediate awareness | `Alert variant="danger"` → `role="alert"` | Do not move focus just to announce it; do not auto-dismiss before the user can act; use an alert dialog only when acknowledgement must interrupt the flow |
+| Non-blocking success, warning, offline or background update | Non-danger `Alert` → `role="status"` | Announce once when the state changes; preserve the visible message and recovery action where needed |
+| Initial/static content on page load | No automatic live region by default | Render semantic visible text; screen readers do not need every static panel re-announced |
+| Field validation | Associated visible error text | Announce at a meaningful validation boundary such as submit; do not announce every keystroke or duplicate the same error in a page-level region |
+| Page-level failure | Named error region plus conditional focus management | Move focus to the error heading only when it is the most useful next step; otherwise preserve the user's current context |
+
+**Ownership boundary:** UDS components provide correct roles, keyboard/focus behaviour and visible structure. Application code decides whether an update is newly inserted, its urgency, user-facing copy, retry action and deduplication across retries/refetches.
+
+**Never:** nest live regions, put `aria-live` on skeletons/spinners, announce background polling repeatedly, or auto-dismiss actionable errors. One meaningful state change should produce at most one announcement.
+
 ## 6. TanStack Query → UDS UI mapping
 
 **Default server data:** TanStack Query ⭐ ([`agents/decisions/tech-stack.md`](../../agents/decisions/tech-stack.md)).

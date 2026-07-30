@@ -232,7 +232,7 @@ Follow [`AGENTS.md`](../../AGENTS.md) recipe: structure → tokens → facade �
 | **Restyle status for brand** | Accessibility & meaning break | Brand packs → `--brand-*` only |
 | **Big-bang visual polish first** | Misses structure/states | Phases 1–3 + empty/error |
 | **Raw Radix “just this once”** | Hidden debt | Facade or local re-export of facade |
-| **Inter-only + purple gradient refresh** | AI slop | Authority-modern defaults + banned list |
+| **Inter-only + generic gradient refresh** | Template slop | Neutral foundation or documented brand/persona treatment + banned list |
 | **Migrate chrome, skip async states** | False “done” | Skeleton + empty + error mandatory |
 
 ---

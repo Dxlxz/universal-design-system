@@ -21,16 +21,16 @@ Agents and humans must not introduce these. PR reviewers reject them.
 | Banned | Use instead |
 |--------|-------------|
 | Inter or Roboto as the **only** brand face | `--font-sans` token (interim multi-face stack; brand fonts later) |
-| Purple / violet / pink **chrome** gradients (`from-violet-`, `bg-purple-*` on CTAs/nav) | Flat `--primary` / brand scale; purple/pink only for optional chart series |
-| **Indigo-default chrome** (`bg-indigo-600`, `text-indigo-500`, Tailwind indigo as “the brand”) | Product brand via `--primary` / `--brand-*`; never default-kit indigo as identity |
-| Soft glow orbs / mesh blobs behind every hero or card (“AI premium” atmosphere) | Flat surfaces + optional subtle border; data viz may use series color, not app chrome glow |
+| Generic, unbranded **chrome** gradients (for example default violet/pink CTA or nav gradients) | Semantic `--primary` / brand scale; intentional brand or persona art must be documented and meet contrast requirements |
+| **Default-kit palette as identity** (`bg-indigo-600`, `text-indigo-500`, etc. without a brand decision) | Product brand via `--primary` / `--brand-*`; never let starter utilities define identity |
+| Decorative glow orbs / mesh blobs behind every hero or card (“AI premium” atmosphere) | Intentional product hierarchy and named token surfaces; isolate justified brand art to its route |
 | **Hero + 3 feature cards** as the whole marketing/product page (generic lucide trio) | Real product hierarchy, concrete copy, one clear primary action |
 | **Badge spam** — status/“New”/“Pro” chips on every row, card, and heading | Sparse badges: status only where decision-critical; one marketing badge max in a cluster |
 | **Cardocalypse** — every section a nested card; card-in-card-in-card | Canvas + sparse elevated panels; nest only when hierarchy needs a second surface |
 | Vague SaaS copy (“Unlock potential”, “Seamless experience”, “Powerful insights”) | Specific outcomes, numbers, and next actions ([`agents/decisions/content.md`](./decisions/content.md)) |
-| `rounded-2xl` / `rounded-[13px]` / ad-hoc radii | `--radius-sm` (2) / `md` (6) / `lg` (8) + concentric nesting |
-| Heavy `shadow-lg` / `shadow-xl` on every card | 1px `border` panels; named elevations only on floating layers |
-| Glassmorphism nav (`backdrop-blur-md` sticky as default chrome) | Solid header / border-b chrome |
+| `rounded-2xl` / `rounded-[13px]` / ad-hoc radii in feature code | Semantic `--radius-*` tokens from the base configuration or selected persona + deliberate nesting |
+| Heavy `shadow-lg` / `shadow-xl` on every card | Named elevation tokens appropriate to the selected base/persona |
+| Glassmorphism nav (`backdrop-blur-md` sticky as default chrome) | A documented, accessible surface treatment; do not make translucent chrome an unreviewed default |
 | Emoji as status (🔴 🟢 ✅) | StatusBadge / icon + label + color |
 | Color-only status | Icon + label + semantic status token |
 | `animate-pulse` on whole pricing/feature cards as decoration | Skeleton only for loading content |
@@ -122,7 +122,7 @@ Backend and full-stack agents must not invent dual platforms or leak design into
 | **Invent components** not in inventory / facade | Use `@uds/react` / `.uds-*`; extend inventory via PR, don’t freestyle kits |
 | **Ignore cheatsheet** / invent stack against tables | [`agents/decisions/CHEATSHEET.md`](./decisions/CHEATSHEET.md) + backend cheatsheet |
 | Dump long “it depends” essays instead of a pick | Decide; note assumption; ask only when protocol says so |
-| Soft-saas radius or purple hero “because AI likes it” | Authority-modern defaults unless persona import is intentional |
+| Undeclared persona styling or generic template chrome “because AI likes it” | Neutral base or a documented product persona, implemented through UDS tokens |
 | Scaffold second design system in a consumer app | Pull UDS; one facade |
 | Mark done without empty/loading/error or a11y smoke | Screen build order in [`AGENTS.md`](../AGENTS.md) |
 | **Local generic Button / Empty / Modal** when facade has it | `@uds/react` / `.uds-*` — reuse, don’t rebuild |

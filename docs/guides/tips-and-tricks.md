@@ -156,7 +156,7 @@ Author a component: [`add-react-component.md`](./add-react-component.md).
 |-----|-----|
 | **Class strategy: `.dark` on `<html>`** | SSR-friendly with next-themes *as applicator only* |
 | **Brand packs = import + optional `data-brand`** | Don’t hardcode brand hex in components |
-| **Soft-saas is a persona import, not default** | Authority-modern (2/6/8) is default taste |
+| **Persona is a documented import/selection** | Neutral foundation is the default when identity is unspecified; base values are currently 2/6/8 |
 | **Status colors stay fixed across brands** | Trust / a11y |
 
 Full: [`theming-brands.md`](./theming-brands.md).

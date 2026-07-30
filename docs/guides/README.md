@@ -3,7 +3,7 @@
 How-to guides for **Universal Design System** — pull-and-use tokens, CSS, Tailwind v4 bridge, and React facade.
 
 **Motto:** *Simple. Optimal. No hidden debt.*  
-**Last updated:** 2026-07-17
+**Last updated:** 2026-07-30
 
 **Agent entry:** [`AGENTS.md`](../../AGENTS.md) · architecture: [`DESIGN.md`](../../DESIGN.md)  
 **Decisions:** [`agents/decisions/README.md`](../../agents/decisions/README.md) · protocol: [`00-decision-protocol.md`](../../agents/decisions/00-decision-protocol.md)  
@@ -19,7 +19,8 @@ How-to guides for **Universal Design System** — pull-and-use tokens, CSS, Tail
 
 | You are… | Path |
 |----------|------|
-| **New to UDS** | **[`consume-overview.md`](./consume-overview.md)** → install packages → optional [`DAY1.md`](./DAY1.md) demos → [`greenfield-app.md`](./greenfield-app.md) |
+| **New to UDS** | **[`consume-overview.md`](./consume-overview.md)** → choose a [consumer profile](./consumer-profiles.md) → install packages → optional [`DAY1.md`](./DAY1.md) demos → [`greenfield-app.md`](./greenfield-app.md) |
+| **Custom, specialized, COTS/vendor, or hybrid UI** | [`consumer-profiles.md`](./consumer-profiles.md) — ownership, integration boundary, accessibility evidence, and review record |
 | **Glossary / FAQ** | [`../glossary.md`](../glossary.md) · [`../faq.md`](../faq.md) |
 | **Wiring Vite + React + TW4** | [`vite-react-uds.md`](./vite-react-uds.md) · reference: `apps/playground-vite` |
 | **Wiring Next.js App Router** | [`nextjs-uds.md`](./nextjs-uds.md) · reference: `apps/playground-next` |
@@ -34,6 +35,7 @@ How-to guides for **Universal Design System** — pull-and-use tokens, CSS, Tail
 | **Naming · files · normalize · version · docs** | [`naming-standardization-versioning-playbook.md`](./naming-standardization-versioning-playbook.md) · research [`top-naming-standardization-versioning-docs-2026.md`](../research/top-naming-standardization-versioning-docs-2026.md) · [`../governance/versioning.md`](../governance/versioning.md) |
 | **Contributing to the monorepo** | [`contributing-day1.md`](./contributing-day1.md) |
 | **A11y verify before PR** | [`a11y-verify.md`](./a11y-verify.md) |
+| **Building responsive product navigation and layout** | [`responsive-product-shell.md`](./responsive-product-shell.md) — one mobile-first sidebar + solid header shell, responsive navigation, focus, and reflow |
 | **Building dashboards / charts / KPIs** | [`charts-with-uds.md`](./charts-with-uds.md) · research: [chart libraries](../research/top-chart-libraries-2026.md) · [dashboard chart patterns](../research/top-dashboard-chart-patterns-2026.md) · [dataviz a11y](../research/top-dataviz-a11y-2026.md) · [KPI metric UI](../research/top-kpi-metric-ui-2026.md) · arch: [`../architecture/README.md`](../architecture/README.md) |
 
 ### Decision rule (agents)
@@ -79,6 +81,9 @@ When a design or stack choice appears: open the matching `agents/decisions/*.md`
 
 | Guide | Job |
 |-------|-----|
+| [`responsive-product-shell.md`](./responsive-product-shell.md) | One mobile-first sidebar + solid header product shell; responsive navigation, landmarks, focus, and reflow |
+| [`settings-preferences.md`](./settings-preferences.md) | Settings and preferences: page structure, section saves, state recovery, and server boundary |
+| [`workspace-access-roles.md`](./workspace-access-roles.md) | Workspace access: memberships, invitations, role actions, no-access recovery, and server-RBAC boundary |
 | [`forms-rhf-zod.md`](./forms-rhf-zod.md) | Forms with RHF + Zod + UDS fields |
 | [`async-states-empty-error.md`](./async-states-empty-error.md) | Empty, loading, error, offline patterns |
 | [`data-tables.md`](./data-tables.md) | Data tables / virtual lists with UDS chrome |
@@ -214,5 +219,5 @@ Ship with intentional empty/loading/error states — happy path only is a reject
 
 ## Catalog size
 
-**34** guides under `docs/guides/` (onboarding · build UI · ship · full-stack recipes · multi-stack · tips).  
+**38** guides under `docs/guides/` (onboarding · build UI · ship · full-stack recipes · multi-stack · tips).
 Research remains the *what/why* layer: [`docs/research/README.md`](../research/README.md) (**110** topic guides).

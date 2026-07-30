@@ -1,25 +1,34 @@
 # Personas
 
-UDS ships one **default visual personality** and optional **persona CSS** that override radius/elevation without forking components.
+UDS ships a **neutral base configuration** plus optional, documented persona CSS. The foundation fixes token names, component APIs, status semantics, accessibility, and one coherent scale per product; it does not prescribe one visual personality.
 
-## Authority-modern (default)
+## Foundation rules
 
-- Radius: **2 / 6 / 8** px (`--uds-radius-sm/md/lg`)
-- Borders preferred over heavy shadows
-- Dense, precise chrome suitable for operational and SaaS admin UIs
-- Status vocabulary fixed; brand hue defaults to **264** (blue family)
+- Product features use `--radius-sm|item|md|lg|full` (or the matching UDS utilities), never raw one-off radius values.
+- A product uses the shipped base configuration or one documented persona. Do not mix scales by screen or component.
+- Personas may override semantic source tokens for radius and elevation, but must not fork component APIs, status meanings, or the token/facade pipeline.
+- A new persona requires a Taste Decision, an owned theme source, and accessibility verification. It is not ad-hoc product CSS.
 
-Activated by importing the default CSS entry (no extra persona file required):
+## Base configuration (v1 starter)
+
+The default `@uds/css` import currently maps radius tokens to **2 / 6 / 8** px. These values are stable runtime defaults for v1 compatibility, not a mandatory authority-modern identity.
 
 ```css
 @import "@uds/css";
 ```
 
-## Soft-SaaS (optional)
+## Authority-modern (reference persona)
+
+- Radius: **2 / 6 / 8** px (`--uds-radius-sm/md/lg`)
+- Precise chrome; boundaries carry more hierarchy than shadows
+- Useful for operational, data-dense, compliance, and admin products
+- Uses the shipped base radius scale, so no additional persona import is needed; select it explicitly in the product Taste Decision when that character is intended
+
+## Soft-SaaS (reference persona)
 
 - Radius: **6 / 12 / 16** px (overrides `--uds-radius-*`)
-- Softer multi-layer shadows on raised / menu / modal
-- **Does not** change status colors or component class names
+- Softer named elevation on raised, menu, and modal surfaces
+- **Does not** change status colors, component class names, or semantic token names
 
 Activation is **import-based only** (no `data-persona` in v1):
 
@@ -53,10 +62,11 @@ Packs must set `--brand-100/500/700/800/1000` and `--brand-h`. Packs must **neve
 
 ## Choosing a persona
 
-| Product feel | Choice |
-|--------------|--------|
-| Ops tools, dense admin, “precision” | Authority-modern (default) |
-| Marketing-adjacent app shell, friendlier cards | Soft-SaaS import |
-| Customer brand match | Brand pack + either persona |
+| Product situation | Choice |
+|-------------------|--------|
+| Identity is not yet specified or the product is being scaffolded | Neutral base configuration; record that no persona is selected yet |
+| Ops tools, dense admin, precision-oriented workflows | Explicitly select authority-modern |
+| Marketing-adjacent app shell or softer product brief | Explicitly import soft-saas |
+| Customer brand match | Brand pack + the selected base/persona |
 
-Do not invent a third radius scale ad hoc in product CSS — add a documented persona file if needed.
+Do not invent a third radius scale in feature CSS. Add a reviewed documented persona if a product genuinely needs one.

@@ -23,6 +23,7 @@ function prependUseClient(dir: string) {
 export default defineConfig({
   entry: {
     index: "src/index.ts",
+    ui: "src/ui/index.ts",
     "icons/status": "src/icons/status.tsx",
   },
   format: ["esm"],

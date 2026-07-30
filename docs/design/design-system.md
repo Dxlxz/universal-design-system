@@ -6,11 +6,13 @@ See also: [`frontend-decisions.md`](./frontend-decisions.md), [`how-it-works.md`
 
 ---
 
-## 1. Personality (default)
+## 1. Foundation and personas
 
-**Authority-modern:** precise chrome, borders over heavy shadows, tight radius (2 / 6 / 8), calm status vocabulary, no purple marketing gradients on product chrome.
+UDS is a **visual foundation**, not a universal product personality. Its hard contract is semantic token use, one facade, accessible states, fixed status semantics, and one coherent visual scale per product. It does not require every product to look authority-modern.
 
-Alternate persona **soft-saas** (larger radius, softer elevation) is import-based only — see [`personas.md`](./personas.md).
+The shipped v1 **base configuration** currently resolves radius tokens to **2 / 6 / 8**. Those stable runtime values remain for compatibility, but they are a neutral starter configuration — not a mandatory visual identity. A product either adopts that base explicitly or selects one documented persona. See [`personas.md`](./personas.md).
+
+A persona may define its own density, radius, elevation, and visual character while preserving the same semantic token names, component APIs, status vocabulary, and accessibility requirements. Authority-modern and soft-saas are documented reference personas; neither is a universal architecture rule.
 
 ---
 
@@ -60,21 +62,23 @@ Badge fills use `color-mix` of status/primary into `--card` (`--badge-danger-bg`
 
 ---
 
-## 4. Radius
+## 4. Radius contract and base configuration
 
-Authority-modern defaults (KD-30):
+Feature code uses semantic aliases only: `--radius-sm`, `--radius-item`, `--radius-md`, `--radius-lg`, and `--radius-full` (or their UDS/Tailwind mappings). The current base values are:
 
-| Token | Value | Use |
-|-------|-------|-----|
+| Token | Current base value | Use |
+|-------|--------------------|-----|
 | `--uds-radius-sm` → `--radius-sm` | **2px** (`0.125rem`) | Controls, everyday |
 | `--uds-radius-item` → `--radius-item` | **2px** | Nested rows in menus |
 | `--uds-radius-md` → `--radius-md` | **6px** (`0.375rem`) | Cards, menus, modals |
 | `--uds-radius-lg` → `--radius-lg` | **8px** (`0.5rem`) | Large surfaces |
 | `--uds-radius-full` → `--radius-full` | 9999px | Pills, avatars only |
 
-**Concentric nesting:** `inner ≈ outer − gap`. Example: shell `6px` + `p-1` (4px) → rows `2px`.
+A documented persona may override the `--uds-radius-*` source tokens and related elevation tokens, never individual feature components. Each product uses the base configuration or **one documented persona scale**; a new scale requires a Taste Decision and a reviewed persona/theme change rather than raw local CSS.
 
-**Banned:** `rounded-2xl`, ad-hoc `rounded-[13px]`, soft SaaS 6/12/16 as the **default** (persona only).
+**Concentric nesting:** when rounded surfaces nest, use a deliberate relationship such as `inner ≈ outer − gap`. Under the base values, a shell at `6px` with `p-1` (4px) can use `2px` rows.
+
+**Banned:** raw or ad-hoc feature radii such as `rounded-[13px]`, and radius utilities outside the semantic UDS mapping. `rounded-2xl` is not a substitute for a documented persona. A selected persona may use larger values through its token overrides.
 
 Tailwind bridge maps `--radius-sm` theme keys to `var(--uds-radius-sm)` — never self-assign `var(--radius-sm)`.
 
@@ -115,11 +119,11 @@ No `@font-face` in 0.1. Consumers override tokens to load brand fonts (e.g. `nex
 
 | Token | Role |
 |-------|------|
-| `--shadow-raised` | Subtle lift for interactive cards |
+| `--shadow-raised` | Lift for interactive cards when the selected base/persona calls for it |
 | `--shadow-tooltip` / `--shadow-menu` / `--shadow-modal` | Floating layers |
 | `--focus-ring` | Two-layer focus (`background` + accent) |
 
-Prefer **1px borders** for panels; shadows only on floating layers.
+Use named elevation and surface tokens only. A persona may be borders-first or use softer elevation; do not stack arbitrary heavy shadows, compromise contrast, or fake hierarchy with decorative effects.
 
 ---
 

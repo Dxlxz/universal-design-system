@@ -6,7 +6,7 @@
 
 **Research:** [`top-permissions-rbac-ui-2026.md`](../../research/top-permissions-rbac-ui-2026.md) · [`top-multi-tenancy-2026.md`](../../research/top-multi-tenancy-2026.md) · [`top-auth-libraries-2026.md`](../../research/top-auth-libraries-2026.md) · [`top-audit-logs-2026.md`](../../research/top-audit-logs-2026.md) · [`top-security-tools-2026.md`](../../research/top-security-tools-2026.md)  
 **Backend research:** [`docs/backend/research/`](../research/)  
-**Pair with:** [`auth-server-sessions.md`](./auth-server-sessions.md) · [`rls-postgres.md`](./rls-postgres.md) · [`impersonation.md`](./impersonation.md) · UI: permissions chrome research above
+**Pair with:** [`auth-server-sessions.md`](./auth-server-sessions.md) · [`rls-postgres.md`](./rls-postgres.md) · [`impersonation.md`](./impersonation.md) · product UI: [`workspace-access-roles.md`](../../guides/workspace-access-roles.md) · research: [`top-permissions-rbac-ui-2026.md`](../../research/top-permissions-rbac-ui-2026.md)
 
 ---
 

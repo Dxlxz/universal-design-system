@@ -197,14 +197,14 @@ RFC when: new subsystem, multi-package public API, or deprecation of a widely us
 | Additive semantic token | PR through tokens → bridge → docs | DS steward |
 | Semantic rename/remove | Alias window + changelog; major/0.x break policy | DS steward |
 | Brand pack (new client hue) | `themes/brands/*` + `data-brand` docs | DS steward (+ brand C) |
-| Soft-saas persona | Persona CSS only; **not** new default | DS steward |
+| Soft-saas persona | Persona CSS only; selected explicitly, never a feature-level scale | DS steward |
 | Status token meaning for fashion | **Forbidden** | — |
 | Feature-level hex / raw `--gray-700` | **Banned** in product UI | Feature FE must not |
 
 ### 4.3 Theme activation (product)
 
 ```css
-/* Default authority-modern */
+/* Neutral base configuration (current radius tokens: 2 / 6 / 8) */
 @import "@uds/css";
 @import "@uds/tailwind/theme-inline.css"; /* if TW v4 */
 

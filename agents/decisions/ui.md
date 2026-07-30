@@ -35,8 +35,9 @@ Canonical names: `danger | warning | success | neutral | info` (aliases OK).
 
 | Option | Values | Feel | Debt | Choose when |
 |--------|--------|------|------|-------------|
-| **Authority-modern** ⭐ | 2 / 6 / 8 | Precise | Low | Default |
-| Soft SaaS | 6 / 12 / 16 | Friendly | Low if persona file | Soft persona only |
+| **Neutral foundation** ⭐ | Current base 2 / 6 / 8 via semantic tokens | Personality-neutral starter | Low | Identity is unspecified or product is scaffolding |
+| Authority-modern | 2 / 6 / 8 | Precise | Low when explicitly selected | Operational/data-dense brief |
+| Soft SaaS | 6 / 12 / 16 | Friendly | Low if persona file | Soft persona explicitly selected |
 | Pill everything | full | Consumer chips | Med | Avatars/pills only |
 | Ad-hoc `rounded-[13px]` | random | Inconsistent | High | Never |
 
@@ -102,6 +103,8 @@ Canonical names: `danger | warning | success | neutral | info` (aliases OK).
 | **Solid header + border-b** ⭐ | Clear; perf | Less trendy | Tool-like | Low | App shells |
 | Glass sticky blur | Modern look | Contrast/perf | Fashion | High | Avoid default |
 | Map-full-bleed + floating tools | Domain fit | Complex | Instrument | Med | Map products only |
+
+**Implementation:** For the canonical responsive header/sidebar composition, use [`responsive-product-shell.md`](../../docs/guides/responsive-product-shell.md). It applies this solid-header default without creating an `AppShell` component or a second UI kit.
 
 ---
 

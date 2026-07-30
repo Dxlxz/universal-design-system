@@ -28,9 +28,10 @@ This is a **system builder** checklist — not a full legal audit.
 |----|---------------------|----------|-------|
 | 2.1.1 | Keyboard | All interactive via keyboard (Radix facade) | Component |
 | 2.1.2 | No keyboard trap | Esc/close on overlays; focus restore | Overlay |
+| 2.1.4 | Character key shortcuts | Single-character shortcuts must be disableable, remappable, or active only while the relevant control has focus | App + component |
 | 2.4.3 | Focus order | DOM order matches visual reading order | App layout |
 | 2.4.7 | Focus visible | `--focus-ring`; never bare `outline: none` | Tokens + component |
-| 2.4.11 | Focus not obscured (2.2) | Sticky chrome must not fully hide focus | App shell |
+| 2.4.11 | Focus not obscured (2.2) | Sticky chrome and overlays must not fully hide the focused element | App shell |
 | 2.5.7 | Dragging (2.2) | Map/draw tools need non-drag alternative | App (map) |
 | 2.5.8 | Target size min (2.2) | **≥24×24** absolute min; UDS controls 32/40/48; touch ≥44 | Component |
 
@@ -45,6 +46,7 @@ This is a **system builder** checklist — not a full legal audit.
 | 3.3.1 | Error identification | Describe error in text | Forms |
 | 3.3.2 | Labels or instructions | Visible labels (not placeholder-only) | Forms |
 | 3.3.3 | Error suggestion | Actionable next step | Content |
+| 3.3.7 | Redundant entry (2.2) | Reuse or let users select data already supplied in the same process instead of asking them to re-enter it | Forms + app |
 | 3.3.8 | Accessible auth (2.2) | Prefer non-puzzle auth patterns where possible | App auth |
 
 ---
@@ -54,7 +56,7 @@ This is a **system builder** checklist — not a full legal audit.
 | ID | Criterion (summary) | UDS rule | Owner |
 |----|---------------------|----------|-------|
 | 4.1.2 | Name, role, value | Native elements + Radix; expose state | Component |
-| 4.1.3 | Status messages | Live regions for important updates when needed | App + toasts |
+| 4.1.3 | Status messages | Use one appropriate live announcement for a dynamic update; component supplies semantics while app controls timing, copy and deduplication | Component + app |
 
 ---
 

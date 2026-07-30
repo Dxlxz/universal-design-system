@@ -229,7 +229,7 @@ Align with [`docs/governance/versioning.md`](../governance/versioning.md):
 | “Airbnb-style datepicker with 40 props” | Headless + UDS chrome; or dedicated research |
 | “Just export raw Radix” | Defeats facade |
 | “Purple gradient hero component” | Banned chrome pattern |
-| Soft radius default for one PM | Persona import, not fork |
+| Undeclared persona or radius scale for one PM | Use the neutral base or a documented persona import, not a fork |
 
 See inventory: [`agents/COMPONENT-INVENTORY.md`](../../agents/COMPONENT-INVENTORY.md).
 

@@ -182,7 +182,7 @@ Same structure for **signup** and **forgot**: one primary CTA, field-level error
 ### 8. Post-auth gates
 
 - Middleware / layout checks session; unauthenticated → `/login?next=…`.
-- Authorization (roles, seats) is **domain** — style gates with UDS empty/no-access ([`top-permissions-rbac-ui-2026.md`](../research/top-permissions-rbac-ui-2026.md)).
+- Authorization (roles, seats) is **domain** — style gates with UDS empty/no-access ([`top-permissions-rbac-ui-2026.md`](../research/top-permissions-rbac-ui-2026.md)). Use [`workspace-access-roles.md`](./workspace-access-roles.md) for membership, invitations, role presentation, and no-access recovery; the server remains authoritative.
 - MFA challenge: Dialog or dedicated route; codes are **text + status**, not color-only.
 
 ### 9. Clerk / Supabase dual-DS trap (explicit)

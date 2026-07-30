@@ -23,3 +23,7 @@ jobs:
         run: pnpm run smoke:api:ci
       - name: Lint playground-vite (kit bans)
         run: pnpm --filter @uds/playground-vite lint
+      - name: Install Chromium for browser smoke
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser smoke (Vite reference app)
+        run: pnpm run test:browser

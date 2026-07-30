@@ -69,7 +69,7 @@ Full code/file/API naming matrix: [`../research/top-naming-standardization-versi
 | Space | 4px base |
 | Control height | 32 / 40 / 48 (`--control-*`) |
 | Touch | ≥44px where applicable |
-| Radius default | **2 / 6 / 8** (authority-modern) |
+| Radius contract | Current base **2 / 6 / 8** via semantic `--radius-*`; a product may select a documented persona scale |
 | Concentric | `inner ≈ outer − gap` |
 
 ---

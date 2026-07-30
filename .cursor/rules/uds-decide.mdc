@@ -16,4 +16,4 @@ When choosing UI, UX, or tech stack:
 4. Do not present equal-weight option lists
 
 Tech stack: prefer `agents/decisions/tech-stack.md` stacks A/B/C.
-UI taste: default authority-modern (`taste-and-feel.md`).
+UI taste: use the neutral foundation when identity is unspecified; select authority-modern, soft-saas, or another documented persona only when product context warrants it (`taste-and-feel.md`).

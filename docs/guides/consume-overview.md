@@ -2,12 +2,14 @@
 
 **Primary use:** **Reference SSOT** for your product — not host your company app inside this repo.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
-**Last updated:** 2026-07-17  
+**Last updated:** 2026-07-30
 **GitHub:** https://github.com/Dxlxz/universal-design-system
+
+> **Choose the application profile before the consumption mode.** Custom, specialized, COTS/vendor, and hybrid surfaces have different ownership boundaries; this page only chooses how a product consumes UDS. See [consumer-profiles.md](./consumer-profiles.md).
 
 ---
 
-## Three modes (pick one intent)
+## Three consumption / distribution modes (pick one intent)
 
 | Mode | What you do | Your product lives… | Run `pnpm day1`? |
 |------|-------------|---------------------|------------------|

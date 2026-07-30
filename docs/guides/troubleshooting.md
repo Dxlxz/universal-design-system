@@ -367,7 +367,7 @@ Full: [`theming-brands.md`](./theming-brands.md).
 | Raw Radix in features | Diverges from owned API | `@uds/react` exports |
 | Hardcoded hex in screens | Breaks themes | Semantic tokens |
 | Skip empty/error/loading | Product debt | Required states |
-| Soft-saas as silent default | Radius drift | Explicit persona import |
+| Silent persona selection or a feature-local radius scale | Radius drift | Explicit base/persona decision and token overrides only |
 
 Banned list: [`agents/BANNED-PATTERNS.md`](../../agents/BANNED-PATTERNS.md).
 

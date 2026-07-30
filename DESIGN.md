@@ -24,7 +24,7 @@
 
 Teams need a **Full-Stack Universal Design System** — a **system of records** across UI, API, and team practice — not another React-only component dump. When an engineer (or AI agent) clones this repo into a new product, they get: (1) platform-agnostic design tokens, (2) a CSS foundation contract for web (including a small `.uds-*` class kit), (3) a **React + Tailwind v4** adapter as the first full framework facade, (4) theme packs for brand overrides, (5) **backend layer** decisions/patterns/guides (API, data, auth, jobs, ops), (6) **multi-POV team** docs (roles, RACI, review), and (7) **AI-first documentation and skills** so agents build consistent **client and server** work without inventing generic “purple SaaS slop” or dual-stack debt.
 
-This plan generalizes patterns proven in **NDOS REVAMP** — layered tokens (`tokens.css` primitive → semantic), foundation CSS, shadcn/Radix facade under `components/ui/*`, theme surface (`--brand-*` themable; status fixed), authority-modern radius 2/6/8, motion tiers, SSOT docs, and agent skills (`ndos-design-ssot`, `ndos-ui-screen`) — into a **product-neutral Full-Stack Universal Design System (UDS)** with multi-package publishing, CLI bootstrap, governance, and backend contracts as documentation (not a second runtime kit).
+This plan generalizes patterns proven in **NDOS REVAMP** — layered tokens (`tokens.css` primitive → semantic), foundation CSS, shadcn/Radix facade under `components/ui/*`, theme surface (`--brand-*` themable; status fixed), the current 2/6/8 base radius extracted from NDOS, documented persona recipes, motion tiers, SSOT docs, and agent skills (`ndos-design-ssot`, `ndos-ui-screen`) — into a **product-neutral Full-Stack Universal Design System (UDS)** with multi-package publishing, CLI bootstrap, governance, and backend contracts as documentation (not a second runtime kit).
 
 **Honest v1 package scope:** tokens + CSS foundation + plain-HTML component classes + React/Tailwind facade + docs/skills. Vue/Svelte adapters, native token platforms, and headless React-without-Tailwind are **post-1.0**. **Honest full-stack scope:** the system includes backend patterns and team multi-POV; published packages remain **FE adapters only**.
 
@@ -71,7 +71,9 @@ Full-Stack UDS
 | Native iOS/Android | **No** | Style Dictionary platforms |
 | Web Components kit | **No** | Optional thin wrappers |
 
-### Consumer matrix (which packages to install)
+### Technical consumer matrix (which packages to install)
+
+**Scope clarification:** This table is a package-compatibility matrix, not an application-profile taxonomy. Choose the custom, specialized, COTS/vendor, or hybrid surface profile in [`docs/guides/consumer-profiles.md`](./docs/guides/consumer-profiles.md) before selecting the compatible runtime.
 
 | Consumer type | Install | Do **not** use |
 |---------------|---------|----------------|
@@ -143,7 +145,7 @@ Carbon, Atlassian, Spectrum 2, Material 3, Fluent 2, Pajamas, shadcn + Radix, Li
 6. **Consume modes (⭐ reference first)**: clone this repo as SSOT · product installs `@uds/*` (workspace or npm) · optional demos (`pnpm day1`) · git submodule ⚠️ only if needed · avoid copy-paste drift.
 7. **Phased extractability** from NDOS without product domain leakage.
 8. **Governance**: semver, deprecation, contribution, PR checklist, a11y gates, **naming/standardization/normalization** SSOT.
-9. **Documented personality defaults** (authority-modern) with alternate personas via CSS theme files.
+9. **Documented base configuration** (current v1 values remain compatible) and optional product personas via CSS theme files.
 10. **AI+human docs stack**: README · AGENTS · llms.txt · CHEATSHEET · Diátaxis docs tree.
 
 ### Non-Goals (MVP / v1 / 0.1–1.0)
@@ -500,18 +502,18 @@ flowchart LR
 
 Badge variants and React `Badge`/`Alert` use **canonical** names. Aliases exist only as CSS variables for NDOS extract. **Not** two equal SSOTs in component APIs.
 
-#### 3.5 Radius & motion personality locks
+#### 3.5 Radius and motion contracts
 
-**Default persona: authority-modern** (import `themes/default` — no radius overrides):
+**Current base configuration:** semantic radius aliases resolve to the v1-compatible **2 / 6 / 8** values. These values are not a mandatory persona; a product adopts this base or selects a documented persona that overrides the source tokens without forking components.
 
-| Token | Value | Use |
-|-------|-------|-----|
+| Token | Current base value | Use |
+|-------|--------------------|-----|
 | `--radius-sm` / `--radius-item` | **2px** | Controls / nested rows |
 | `--radius-md` | **6px** | Cards, menus, modals |
 | `--radius-lg` | **8px** | Large surfaces |
 | `--radius-full` | 9999px | Pills, avatars only |
 
-**Concentric nesting:** `inner = outer − gap`. Shell `rounded-md` (6px) + `p-1` (4px) → rows **2px**.
+**Concentric nesting:** when rounded surfaces nest, use a deliberate relationship such as `inner = outer − gap`. Under the current base, shell `rounded-md` (6px) + `p-1` (4px) → rows **2px**.
 
 **Motion tiers:**
 
@@ -524,9 +526,9 @@ Badge variants and React `Badge`/`Alert` use **canonical** names. Aliases exist 
 
 `prefers-reduced-motion` mandatory.
 
-**Alternate persona: soft-saas** — separate CSS file overriding radius (e.g. 6/12/16) and softer shadows; import, do not fork components.
+**Persona override:** soft-saas is one separate CSS file that overrides radius (for example 6/12/16) and softer shadows. A product may add another reviewed persona, but must not fork components or add a local feature scale.
 
-**Other defaults:** borders over heavy shadows; role-based type (`--font-sans` / `--font-mono` interim stack); 4px spacing grid; status via **label + color + optional SVG slot** (no emoji; see §5.5 icon policy).
+**Other foundation rules:** role-based type (`--font-sans` / `--font-mono` interim stack); 4px spacing grid; status via **label + color + optional SVG slot** (no emoji; see §5.5 icon policy); named elevation appropriate to the base/persona.
 
 ### 4. CSS / foundation contract
 
@@ -1256,7 +1258,7 @@ See §14. Consumer CI: axe serious/critical fail; optional `uds check`.
 | KD-3 | Hand CSS first; DTCG JSON dual-write; SD later | Avoid tooling theater |
 | KD-4 | Owned facade over raw kit imports | Kit-swap proof |
 | KD-5 | Radix as **dependencies** of `@uds/react` | DX; pin majors |
-| KD-6 | Authority-modern 2/6/8 default | NDOS stakeholder lock generalized |
+| KD-6 | Semantic radius token contract; current base 2/6/8; personas documented | Stable runtime compatibility without forcing an aesthetic or permitting feature-local scales |
 | KD-7 | Brand surface themable; status fixed | Safety vocabulary |
 | KD-8 | Mode `.dark` vs brand `data-brand` orthogonal | NDOS themes.css |
 | KD-9 | AI contract first-class | Equal to packages |

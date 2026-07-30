@@ -138,7 +138,7 @@ If the user locked the choice: `Decision: locked by user — <choice>`.
 | **Inter-only brand face** | `--font-sans` / tokens |
 | **Emoji as status** | Icon + label + color |
 | **Missing empty / loading / error** | Required states |
-| **Soft-saas radius as silent default** | Persona only via documented import |
+| **Undeclared persona or feature-local radius scale** | Use the neutral base or a documented persona import |
 | **Domain-specific chrome in core packages** | Keep NDOS/aviation/etc. out of `@uds/*` |
 | **Research as override** | Research is evidence; SSOT wins |
 | **“Temporary” dual systems** | Debt ≥ Med — avoid or escalate |

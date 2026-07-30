@@ -16,7 +16,7 @@ Start: [`docs/start/`](./docs/start/) · **golden path:** [`docs/guides/golden-p
 **Laws cheat card (one screen):** [`agents/LAWS-CHEATCARD.md`](./agents/LAWS-CHEATCARD.md) — Fitts · Hick · Jakob · Nielsen · WCAG  
 **Laws · books · legal map:** [`docs/research/top-frontend-laws-rules-books-2026.md`](./docs/research/top-frontend-laws-rules-books-2026.md) · Nielsen [`docs/design/nielsen-heuristics.md`](./docs/design/nielsen-heuristics.md) · WCAG [`docs/design/wcag-checklist.md`](./docs/design/wcag-checklist.md)
 
-**Docs style (AI + human):** [`docs/research/top-documentation-styles-2026.md`](./docs/research/top-documentation-styles-2026.md)  
+**Documentation standards (canonical):** [`docs/governance/documentation-standards.md`](./docs/governance/documentation-standards.md) · **research evidence:** [`docs/research/top-documentation-styles-2026.md`](./docs/research/top-documentation-styles-2026.md)
 **Naming · files · normalize · version:** [`docs/research/top-naming-standardization-versioning-docs-2026.md`](./docs/research/top-naming-standardization-versioning-docs-2026.md) · playbook [`docs/guides/naming-standardization-versioning-playbook.md`](./docs/guides/naming-standardization-versioning-playbook.md) · semver [`docs/governance/versioning.md`](./docs/governance/versioning.md)  
 **Skills / goals / loops:** [`docs/research/top-agent-skills-hooks-loops-2026.md`](./docs/research/top-agent-skills-hooks-loops-2026.md)
 
@@ -60,6 +60,8 @@ Start: [`docs/start/`](./docs/start/) · **golden path:** [`docs/guides/golden-p
 ### Agent decision rule
 
 When a design, stack, **or backend** choice appears: follow the [stack pick playbook](./docs/research/agent-stack-pick-playbook.md) — **open the matching FE (`agents/decisions/*.md`) or backend (`docs/backend/decisions/*`) table, pick the Default (⭐), emit the Decision block** from the protocol. Do **not** dump equal-weight option lists. Ask the user only when the protocol says so — and when [`docs/team/agent-vs-human.md`](./docs/team/agent-vs-human.md) requires escalation (legal, security exceptions, dual kits, breaking publish, new visual persona).
+
+**Visual identity:** the Taste default is the **neutral foundation**, not authority-modern. Use it when identity is unspecified; choose a documented persona only when the brief supports it, and ask once when persona choice would materially change the product experience. The hard contract is semantic tokens, one coherent scale, accessibility, fixed status semantics, and the UDS facade — never a forced aesthetic.
 
 **Full-stack rule:** product work spans **UI + API**. Agents must use **both** FE decisions (`agents/decisions/`) and backend decisions (`docs/backend/decisions/`). JSON contracts stay on the server; loading/empty/error **presentation** stays on the client via UDS.
 
@@ -117,9 +119,9 @@ Package scope: **`@uds/*`** (FE only). Registry: **GitHub Packages** (private). 
 1. **Facade only** — feature screens import `@uds/react` (or local `components/ui/*` re-exports), never raw Radix / MUI / Ant / Chakra / HeroUI.
 2. **Semantic tokens only in product UI** — use `--primary`, `bg-background`, etc. Do not hardcode hex/OKLCH or raw `--gray-700` in feature components.
 3. **Brand themable; status fixed** — override `--brand-*` / `--brand-h` via theme packs. Never restyle `--status-*` for brand fashion.
-4. **Radius** — authority-modern **2 / 6 / 8** px (`--radius-sm/md/lg`). No `rounded-2xl` / ad-hoc radii. Concentric: `inner ≈ outer − gap`.
+4. **Radius** — feature UI uses semantic `--radius-*` tokens only. The current base configuration is **2 / 6 / 8** px (`--radius-sm/md/lg`), but products may select a documented persona scale; never use raw/ad-hoc radii. Concentric nesting: `inner ≈ outer − gap`.
 5. **Motion tiers** — 0ms safety/validation · ≤150ms chrome · 200ms popover · 300ms overlay. Honor `prefers-reduced-motion`.
-6. **Anti-slop (expanded)** — no Inter-only brand face, no purple/pink chrome gradients, no emoji as status, no missing empty/error/loading states, no dual UI kits, no “Something went wrong” without next action, no UI-only permission checks, no silent bulk jobs. See `agents/BANNED-PATTERNS.md` + [`docs/design/anti-slop-gallery.md`](./docs/design/anti-slop-gallery.md).
+6. **Anti-slop (expanded)** — no Inter-only brand face, generic unbranded gradient chrome, emoji as status, missing empty/error/loading states, dual UI kits, “Something went wrong” without next action, UI-only permission checks, or silent bulk jobs. See `agents/BANNED-PATTERNS.md` + [`docs/design/anti-slop-gallery.md`](./docs/design/anti-slop-gallery.md).
 7. **Form fills** — controls use elevated **card** surface on canvas background, not transparent wash.
 8. **Status** — always **icon + label + color** (never color alone). Canonical: `danger | warning | success | neutral | info` (aliases: blocking→danger, clear→success, pending→info).
 9. **Fonts (0.1)** — use `--font-sans` / `--font-mono` tokens. Do not ship or assume Inter as the product identity.
@@ -225,9 +227,9 @@ Ladder + promote rules: [`docs/design/reusability.md`](./docs/design/reusability
 
 ## Do not invent
 
-- Soft SaaS radius 6/12/16 as the default (persona only via import)
+- A product-local radius scale outside the base or a documented persona
 - Second UI kit beside the facade
-- Purple gradient heroes as “premium”
+- Generic unbranded gradient heroes as “premium”
 - Domain-specific NDOS map/aviation chrome in core packages
 - Dual JSON dialects or second status synonym (`error` vs `danger`)
 - Public renames without Changeset / deprecation

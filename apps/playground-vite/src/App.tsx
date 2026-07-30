@@ -230,64 +230,116 @@ function DashboardGlance() {
   );
 }
 
+function AppNavigation({ mobile = false }: { mobile?: boolean }) {
+  const linkClass =
+    "rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-fast)] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+  return (
+    <nav
+      aria-label="Primary navigation"
+      className={mobile ? "flex flex-wrap gap-1" : "flex flex-col gap-1"}
+    >
+      <a className={linkClass} href="#full-stack">
+        Full-stack slice
+      </a>
+      <a className={linkClass} href="#settings">
+        Settings
+      </a>
+      <a className={linkClass} href="#dashboard">
+        Dashboard
+      </a>
+      <a className={linkClass} href="#components">
+        Components
+      </a>
+    </nav>
+  );
+}
+
 export function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only fixed left-4 top-4 z-50 rounded-sm bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only"
+      >
+        Skip to main content
+      </a>
+
       <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <div className="uds-page flex items-center justify-between gap-4 py-3">
           <div>
             <Heading level="h1" className="text-lg">
               UDS Vite playground
             </Heading>
             <Text size="caption" tone="muted">
-              Day-one: live API items + settings + dashboard · @uds/react
+              Day-one: responsive app shell · live API · settings · dashboard
             </Text>
           </div>
           <ThemeToggle />
         </div>
+        <div className="border-t border-border lg:hidden">
+          <div className="uds-page py-2">
+            <AppNavigation mobile />
+          </div>
+        </div>
       </header>
 
-      <main className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-8">
-        <section className="flex flex-col gap-3">
-          <Heading level="h2">Full-stack slice</Heading>
-          <Text tone="muted">
-            Run <code className="text-xs">pnpm day1</code> so API (:8787) and this
-            UI (:5173) start together. Loading / empty / error are required.
-          </Text>
-          <ItemsApiDemo />
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <Heading level="h2">Settings</Heading>
-          <Text tone="muted">
-            Card surfaces on canvas background; primary CTA once per form.
-          </Text>
-          <SettingsForm />
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <Heading level="h2">Dashboard glance</Heading>
-          <Text tone="muted">
-            KPI cards, status badges (icon + label + color), and empty + dialog.
-          </Text>
-          <DashboardGlance />
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <Heading level="h2">Kit samples</Heading>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="primary">Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="destructive">Destructive</Button>
-            <Badge variant="danger" icon={<StatusDanger />}>
-              Danger
-            </Badge>
-            <Badge variant="neutral">Neutral</Badge>
+      <div className="uds-page grid gap-6 lg:grid-cols-4">
+        <aside className="hidden lg:col-span-1 lg:block">
+          <div className="rounded-md border border-border bg-card p-2">
+            <Text size="caption" tone="muted" className="px-3 py-2 font-medium">
+              Workspace
+            </Text>
+            <AppNavigation />
           </div>
-        </section>
-      </main>
+        </aside>
+
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex min-w-0 flex-col gap-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:col-span-3"
+        >
+          <section id="full-stack" className="flex flex-col gap-3">
+            <Heading level="h2">Full-stack slice</Heading>
+            <Text tone="muted">
+              Run <code className="text-xs">pnpm day1</code> so API (:8787) and this
+              UI (:5173) start together. Loading / empty / error are required.
+            </Text>
+            <ItemsApiDemo />
+          </section>
+
+          <section id="settings" className="flex flex-col gap-3">
+            <Heading level="h2">Settings</Heading>
+            <Text tone="muted">
+              Card surfaces on canvas background; primary CTA once per form.
+            </Text>
+            <SettingsForm />
+          </section>
+
+          <section id="dashboard" className="flex flex-col gap-3">
+            <Heading level="h2">Dashboard glance</Heading>
+            <Text tone="muted">
+              KPI cards, status badges (icon + label + color), and empty + dialog.
+            </Text>
+            <DashboardGlance />
+          </section>
+
+          <section id="components" className="flex flex-col gap-3">
+            <Heading level="h2">Kit samples</Heading>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary">Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Badge variant="danger" icon={<StatusDanger />}>
+                Danger
+              </Badge>
+              <Badge variant="neutral">Neutral</Badge>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

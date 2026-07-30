@@ -15,7 +15,7 @@ Full day-1 setup (clone, install, verify, playgrounds, PR shape): **[`docs/guide
 4. Run **`pnpm run verify`** (`test:tokens` → lint → typecheck → test → build) before review.  
 5. UI PRs pass [`agents/PR-CHECKLIST-UI.md`](../../agents/PR-CHECKLIST-UI.md).  
 6. Follow conflict order: [`agents/CONFLICT-ORDER.md`](../../agents/CONFLICT-ORDER.md).  
-7. No dual kits, no status-as-brand, no silent soft-saas radius default — [`agents/BANNED-PATTERNS.md`](../../agents/BANNED-PATTERNS.md).
+7. No dual kits, no status-as-brand, and no silent persona or feature-local radius scale — [`agents/BANNED-PATTERNS.md`](../../agents/BANNED-PATTERNS.md).
 
 ---
 

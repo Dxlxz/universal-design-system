@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Badge } from "@uds/react";
 import {
-  Badge,
   StatusDanger,
   StatusInfo,
   StatusNeutral,
   StatusSuccess,
   StatusWarning,
-} from "@uds/react";
+} from "@uds/react/icons";
 
 const meta = {
   title: "Components/Badge",

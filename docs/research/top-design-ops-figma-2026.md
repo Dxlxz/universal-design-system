@@ -2,7 +2,7 @@
 
 **Purpose:** Choose design ops tooling so Figma, tokens, and code stay one system — not dual palettes, dual components, and tribal handoff.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
-**UDS lock:** Runtime SSOT is **hand CSS / `@uds/tokens` → `@uds/css`** (and React facade). Figma is the **visual & collaboration** surface; it must **consume or mirror** tokens, not invent a second product language. Radius **2 / 6 / 8**, semantic color, status fixed.  
+**UDS lock:** Runtime SSOT is **hand CSS / `@uds/tokens` → `@uds/css`** (and React facade). Figma is the **visual & collaboration** surface; it must **consume or mirror** tokens, not invent a second product language. Semantic radius tokens use a current base of **2 / 6 / 8**, while product personas are documented choices; color semantics and status remain fixed.
 **Companions:** [`docs/design/token-rules.md`](../design/token-rules.md) · [`docs/design/how-it-works.md`](../design/how-it-works.md) · [`top-docs-platforms-2026.md`](./top-docs-platforms-2026.md) · [`top-color-tools-2026.md`](./top-color-tools-2026.md)
 
 Sources: Figma Variables / Dev Mode docs 2025–2026; Tokens Studio; Style Dictionary; Penpot; zeroheight; Knapsack; Specify; Supernova; design-token pipeline writeups; DTCG format notes.

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Alert } from "@uds/react";
 import {
-  Alert,
   StatusDanger,
   StatusInfo,
   StatusSuccess,
   StatusWarning,
-} from "@uds/react";
+} from "@uds/react/icons";
 
 const meta = {
   title: "Components/Alert",

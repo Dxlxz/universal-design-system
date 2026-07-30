@@ -18,9 +18,11 @@
 | [faq.md](./faq.md) | FAQ |
 | [start/README.md](./start/README.md) | Install · greenfield · brownfield |
 | [guides/consume-overview.md](./guides/consume-overview.md) | **Reference vs packages vs demos** (tables + mermaid) |
+| [guides/consumer-profiles.md](./guides/consumer-profiles.md) | **Custom · specialized · COTS/vendor · hybrid** application ownership and integration boundaries |
 | [guides/DAY1.md](./guides/DAY1.md) | **Optional demos** — `pnpm day1` |
 | [guides/golden-path-fullstack.md](./guides/golden-path-fullstack.md) | **Prove full-stack in one sitting** |
 | [design/how-it-works.md](./design/how-it-works.md) | Package pipeline mermaid |
+| [architecture/system-design.md](./architecture/system-design.md) | **Product system-design dossier** — constraints, quality goals, boundaries, recovery, operations, ownership |
 | [architecture/c4-default-saas.md](./architecture/c4-default-saas.md) | Product C4 (UDS as dependency) |
 
 ---
@@ -124,6 +126,7 @@ Full research catalog: [research/README.md](./research/README.md).
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Root contribute pointer |
 | [../SECURITY.md](../SECURITY.md) | Security reporting |
 | [governance/versioning.md](./governance/versioning.md) | SemVer + Changesets SSOT |
+| [governance/documentation-standards.md](./governance/documentation-standards.md) | **Public and product documentation quality policy** |
 | [guides/release-dry-run.md](./guides/release-dry-run.md) | Changeset dry-run |
 | [governance/component-roadmap-0.2.md](./governance/component-roadmap-0.2.md) | 0.2 component plan |
 | [guides/naming-standardization-versioning-playbook.md](./guides/naming-standardization-versioning-playbook.md) | Naming · normalize · docs placement |

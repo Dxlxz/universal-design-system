@@ -2,8 +2,8 @@
 
 **Purpose:** Choose **breakpoints, containers, density, and app-shell layout** for UDS product UI — SaaS dashboards, settings, multi-section tools — without inventing ad-hoc grids, soft radii, or dual layout systems.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
-**UDS lock:** Tokens first; radius **2 / 6 / 8**; motion tiers; semantic surfaces; WCAG 2.2 AA; sticky chrome must not obscure focus; empty / skeleton / error on async regions; no AI purple-gradient shell “premium.”  
-**Default:** **Mobile-first media queries** + **container queries for components**; product SaaS density **comfortable** (optional **compact** for power tables); app shell = **sidebar + solid header** (not glass blur).
+**UDS lock:** Tokens first; semantic radius aliases with a current **2 / 6 / 8** base; documented persona choice; motion tiers; semantic surfaces; WCAG 2.2 AA; sticky chrome must not obscure focus; empty / skeleton / error on async regions; no generic unbranded gradient shell “premium.”
+**Default:** **Mobile-first media queries** + **container queries for components**; product SaaS density **comfortable** (compact remains a documented policy until a system runtime contract ships); app shell = **sidebar + solid header** (not glass blur).
 
 Sources: CSS Container Queries (Baseline), MDN media/container queries 2025–2026, Material/HIG density notes, Linear/Vercel/Stripe app-shell patterns, open-ui / design-system responsive audits, safe-area env() guidance, fluid type (`clamp`) best practices.
 
@@ -34,7 +34,7 @@ Sources: CSS Container Queries (Baseline), MDN media/container queries 2025–20
 | **Mobile-first media** | Add complexity as space grows; fewer overrides |
 | **Container queries for components** | Same card must reflow in rail vs main without viewport lies |
 | **Semantic tokens only** | Gaps, surfaces, borders via UDS — no magic `#f5f5f5` shells |
-| **Radius 2 / 6 / 8** | Shell cards `md` (6); nested rows `sm` (2); concentric nesting |
+| **Radius contract** | Shell cards and nested rows use semantic `--radius-*` tokens from the base or selected persona; maintain deliberate nesting |
 | **Density via tokens** | Compact = space/control height — not a second component library |
 | **Solid header ⭐** | Borders over glass blur (perf + contrast) |
 | **Focus not obscured** | Sticky header/footer must leave focus visible |
@@ -77,7 +77,7 @@ Names are **intent labels**; implement as mobile-first min-widths. Align Tailwin
 | **xl** | 1280px | Comfortable multi-pane; max content width stabilizes |
 | **2xl** | 1536px | Wide dashboards; avoid endless stretch without max-width |
 
-**Content max-width (product):** prefer ~**72–90rem** for main reading/work area depending on density; tables may go full pane. Marketing heroes are **out of scope** of product shell defaults.
+**Content max-width (product):** `--page-max` is the shipped 0.1 contract at **72rem** for main reading/work areas. Tables may use the full content pane inside a local horizontal scroll region when their two-dimensional structure is necessary. Marketing heroes are **out of scope** of product shell defaults.
 
 **Rule:** Do **not** invent product-specific `bp-sidebar` media in five features — extend the shared scale once.
 
@@ -92,7 +92,7 @@ Names are **intent labels**; implement as mobile-first min-widths. Align Tailwin
 | **Row / stack gap** | Space scale default (4px grid) | One step tighter |
 | **Type** | Standard UI roles | Same roles; slightly tighter line-height if tokenized |
 | **Touch** | Full ≥44px hit targets | Desktop-primary; keep touch on primary mobile actions |
-| **How to ship** | Default tokens | `data-density="compact"` or `.uds-density-compact` on shell |
+| **How to ship** | Default tokens | **Not shipped in 0.1.** Propose a system-level density contract before any product relies on `data-density` or `.uds-density-compact` |
 
 | Rule | Detail |
 |------|--------|
@@ -370,7 +370,7 @@ Marketing site only?
 |-------|-----|
 | Viewport-only card layouts in sidebars | Card “thinks” it’s full-width phone when parent is narrow |
 | Glass blur sticky header default | Contrast + perf + fashion debt |
-| `rounded-2xl` shell cards | Breaks UDS radius authority-modern |
+| `rounded-2xl` shell cards | Breaks the documented semantic radius scale |
 | Compact density + 28px hit targets on mobile | Touch / WCAG fail |
 | Three layout libraries (MUI Grid + CSS Grid + custom) | Dual DS |
 | Infinite stretch at 2xl with no max-width | Unreadable line lengths / sparse dashboards |
@@ -403,7 +403,7 @@ Marketing site only?
 | **Order** | DOM order matches visual reading order |
 | **Sticky** | Focus not fully obscured; opaque backgrounds |
 | **Motion** | Drawer/collapse honors `prefers-reduced-motion` |
-| **Zoom** | Layout works at 200% — prefer reflow over clipped sticky stacks |
+| **Zoom / Reflow** | Ordinary content works at 320 CSS px (equivalent to 400% zoom from a 1280px viewport); use local horizontal scroll only for genuinely two-dimensional regions |
 | **Target size** | Adequate spacing in compact mode |
 
 ---
@@ -432,4 +432,4 @@ Marketing site only?
 - UDS visual SSOT: [`docs/design/design-system.md`](../design/design-system.md)  
 - UDS tokens: space, control heights, radius, motion  
 
-**Last research pass:** 2026-07-17
+**Last research pass:** 2026-07-30

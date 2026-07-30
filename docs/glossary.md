@@ -23,8 +23,9 @@
 | **Primitive token** | Raw ramp (`--blue-700`) — theme authors only |
 | **Status vocab** | `danger` · `warning` · `success` · `neutral` · `info` only |
 | **Brand vs status** | Brand themable; status fixed (never recolor danger for fashion) |
-| **Authority-modern** | Default persona: radius **2/6/8**, borders, restrained accent |
-| **Soft SaaS** | Optional persona CSS (larger radius) — import only, don’t rewrite tokens ad hoc |
+| **Base configuration** | Current v1 token values: radius **2/6/8**; compatible starter, not a visual persona |
+| **Authority-modern** | Reference persona: radius **2/6/8**, boundaries-led hierarchy; select explicitly when it fits the product |
+| **Soft SaaS** | Reference persona CSS (larger radius) — import only, don’t rewrite tokens ad hoc |
 | **Async trio** | Loading + empty + error on every data surface |
 | **JSON not UI** | APIs return data/error envelopes; client owns chrome via UDS |
 | **AppError** | Stable server error with `code` + HTTP status — `@uds/validation` |

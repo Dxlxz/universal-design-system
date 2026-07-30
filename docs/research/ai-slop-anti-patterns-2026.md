@@ -3,7 +3,7 @@
 **Purpose:** Document **AI slop** — vibe-coded / LLM-default UI and product debt — so UDS agents and humans recognize it, refuse it, and replace it with decisive defaults.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
 **Last research pass:** 2026-07-17  
-**UDS lock:** Authority-modern persona; radius **2 / 6 / 8**; borders before shadows; semantic tokens; one facade; status = **icon + label + color**; empty + loading + error on every async surface.  
+**UDS lock:** semantic token/facade contract; current base radius **2 / 6 / 8**; documented base or persona selection; named elevation; fixed status = **icon + label + color**; empty + loading + error on every async surface.
 **Not this doc:** A catalog of cool libraries. Research here is **what to reject** and **what to ship instead**.
 
 **Hard list:** [`agents/BANNED-PATTERNS.md`](../../agents/BANNED-PATTERNS.md)  
@@ -83,16 +83,16 @@ Rank = how strongly the tell signals AI/template origin **and** how often UDS sh
 
 ### 3.1 Visual
 
-| Rank | Tell | Severity | ⭐ UDS default |
+| Rank | Tell | Severity | ⭐ UDS response |
 |------|------|----------|---------------|
-| 1 | Purple / violet / indigo **chrome** gradients on CTA, nav, hero (`from-violet-`, pink mesh) | **Critical** | Flat `--primary` / brand scale; purple only as optional **chart series** |
+| 1 | Generic, unbranded **chrome** gradients on CTA, nav, or hero (default violet/pink mesh) | **Critical** | Semantic brand surface; intentional brand/persona art must be documented and meet contrast requirements |
 | 2 | Default Tailwind indigo `#6366f1` / `bg-indigo-600` as brand without theme decision | **Critical** | Brand via `--brand-*` / theme pack; semantic `primary` |
 | 3 | Inter or Roboto as the **only** intentional brand face | **Critical** | `--font-sans` multi-face stack (0.1); brand/Geist/Plex later via tokens |
-| 4 | Permanent dark + purple accent as “default product skin” | **High** | Light-capable system; dark via `.dark`; restrained primary ⭐ |
-| 5 | `rounded-2xl` / `rounded-3xl` / magic radii everywhere | **Critical** | Radius **2 / 6 / 8**; soft-saas only via **persona import** |
-| 6 | Heavy `shadow-lg` / `shadow-xl` on every card | **High** | Borders first ⭐; named elevation on floats only |
-| 7 | Glassmorphism sticky nav (`backdrop-blur` + translucent) as default chrome | **High** | Solid header + `border-b` |
-| 8 | Neon glows, mesh blobs, gradient orbs behind every section | **High** | Calm surfaces; marketing art isolated to marketing routes |
+| 4 | Permanent dark/accent skin chosen without a product theme decision | **High** | Light-capable system; selected brand/persona with accessible contrast |
+| 5 | `rounded-2xl` / `rounded-3xl` / magic radii everywhere | **Critical** | Semantic `--radius-*` tokens from the current base or a documented persona |
+| 6 | Heavy `shadow-lg` / `shadow-xl` on every card | **High** | Named elevation tokens appropriate to the selected base/persona |
+| 7 | Glassmorphism sticky nav (`backdrop-blur` + translucent) as default chrome | **High** | A documented accessible surface treatment; no unreviewed translucent default |
+| 8 | Neon glows, mesh blobs, gradient orbs behind every section | **High** | Intentional hierarchy; isolate justified brand art to the relevant route |
 | 9 | Side accent borders on **every** card (left bar rainbow) | **Med–High** | Use accent sparingly; status left-bar only with **icon + label** |
 | 10 | Decorative permanent `animate-pulse` on pricing/feature blocks | **High** | Skeleton only while loading; honor reduced motion |
 
@@ -189,14 +189,14 @@ How this monorepo makes the non-slop path the **easy** path.
 
 | Layer | Mechanism | What it blocks |
 |-------|-----------|----------------|
-| **Tokens** (`@uds/tokens`) | OKLCH primitive → semantic SSOT; radius 2/6/8; font stacks; status fixed | Hex soup, ad-hoc radius, Inter-only as “the system” |
-| **CSS kit** (`@uds/css`) | Foundation, motion tiers, themes, `.uds-*` | Glass-default, random chrome, motion free-for-all |
+| **Tokens** (`@uds/tokens`) | OKLCH primitive → semantic SSOT; semantic radius aliases with a current 2/6/8 base; font stacks; status fixed | Hex soup, ad-hoc radius, Inter-only as “the system” |
+| **CSS kit** (`@uds/css`) | Foundation, motion tiers, themes, `.uds-*` | Untracked chrome, motion free-for-all |
 | **Tailwind bridge** (`@uds/tailwind`) | `@theme inline` → CSS variables | Utility colors as brand without semantics |
 | **React facade** (`@uds/react`) | Radix + CVA behind one import surface | Raw kit sprawl in features |
 | **Banned list** | [`agents/BANNED-PATTERNS.md`](../../agents/BANNED-PATTERNS.md) | Named rejects for PR bots and humans |
 | **Anti-slop gallery** | [`docs/design/anti-slop-gallery.md`](../design/anti-slop-gallery.md) | Bad/good judgment aid before merge |
 | **Decisions** | [`agents/decisions/*`](../../agents/decisions/README.md) — ⭐ defaults, not option dumps | “Both are fine” paralysis → slop by average |
-| **Taste** | Authority-modern ⭐; soft-saas import-only | Persona mixing, purple-startup + instrument chrome |
+| **Taste** | Neutral foundation ⭐; documented personas when product context warrants | Persona mixing and undeclared template chrome |
 | **Content** | Plain language; what/why/next | Vague hero + useless errors |
 | **Conflict order** | Visual SSOT → frontend-decisions → runtime CSS → DESIGN.md | Research fashion cannot override tokens |
 | **PR checklist** | [`agents/PR-CHECKLIST-UI.md`](../../agents/PR-CHECKLIST-UI.md) | Mechanical self-check |
@@ -207,10 +207,10 @@ How this monorepo makes the non-slop path the **easy** path.
 
 | Domain | Default |
 |--------|---------|
-| Persona | **Authority-modern** |
-| Radius | **2 / 6 / 8** px |
-| Elevation | **Borders first** |
-| Brand accent | **Restrained primary** |
+| Persona | **Neutral foundation** until product context selects a documented persona |
+| Radius | Semantic `--radius-*` tokens; current base **2 / 6 / 8** |
+| Elevation | Named surface hierarchy; persona determines borders-first or softer elevation |
+| Brand accent | Semantic primary from the documented brand |
 | Status | **icon + label + color**; `danger \| warning \| success \| neutral \| info` |
 | Fonts (0.1) | **`--font-sans` / `--font-mono`** token stacks |
 | Motion | **0 / ≤150 / 200 / 300** ms tiers + reduced motion |
@@ -218,13 +218,13 @@ How this monorepo makes the non-slop path the **easy** path.
 | Imports | **`@uds/react` or `.uds-*` only** in features |
 | Errors (copy) | **What + why + next action** |
 
-### Persona escape hatch (not a loophole)
+### Persona guardrail (not a loophole)
 
 | Intent | Allowed | Still banned |
 |--------|---------|--------------|
-| Soft SaaS marketing feel | Import soft-saas persona CSS | Purple chrome gradients, emoji status, happy-path-only |
-| Real brand indigo | Theme pack sets `--brand-*` | Hardcoded `#6366f1` in components |
-| Marketing hero art | Marketing route only | Same art as app shell default |
+| Softer product or marketing feel | Import soft-saas persona CSS when selected | Untracked raw radius, emoji status, happy-path-only |
+| Real brand indigo or violet | Theme pack sets `--brand-*` | Hardcoded `#6366f1` in components |
+| Marketing hero art | Documented brand/persona route treatment | Same art as unreviewed app-shell default |
 
 ---
 
@@ -235,7 +235,7 @@ How this monorepo makes the non-slop path the **easy** path.
 ### 6.1 Pre-flight (order is load-bearing)
 
 ```text
-1. Taste / persona     → authority-modern ⭐ unless user locked soft-saas / editorial
+1. Taste / persona     → neutral foundation ⭐ until the brief selects a documented persona
 2. Brand               → primary from theme pack or existing tokens — not indigo-by-default
 3. Density             → default ⭐ | comfortable | compact (admin)
 4. Surface contract    → background / card / primary / status roles
@@ -267,8 +267,8 @@ Matches [`AGENTS.md`](../../AGENTS.md) screen build order; this section adds the
 
 | Avoid in prompts | Prefer |
 |------------------|--------|
-| “Make it look premium / AI-native / glassmorphic” | “Authority-modern, borders, radius 2/6/8, semantic tokens” |
-| “Use a modern purple gradient” | “Flat primary from theme; no chrome gradients” |
+| “Make it look premium / AI-native / glassmorphic” | “Use semantic UDS tokens, named surfaces, and the selected base/persona scale” |
+| “Use a modern purple gradient” | “Use the documented brand/persona treatment; no untracked chrome gradients” |
 | “Add feature cards for Fast Secure Scalable” | “One hierarchy; concrete product capabilities” |
 | “Add a Powered by AI badge” | “State the capability once in product language if true” |
 | “Handle errors later” | “Skeleton, empty, error in the same change” |
@@ -281,11 +281,11 @@ Reviewer or agent self-check. **Any Critical fail → request changes.**
 
 ### Visual
 
-- [ ] No purple / violet / pink **chrome** gradients on CTAs, nav, heroes  
+- [ ] No generic, unbranded chrome gradients on CTAs, nav, or heroes
 - [ ] No Tailwind indigo / raw hex as undeclared brand  
 - [ ] No Inter/Roboto-only brand claim; fonts via `--font-sans` / `--font-mono`  
 - [ ] No glassmorphism as default sticky chrome  
-- [ ] No `rounded-2xl` / magic radii unless soft-saas persona import is documented  
+- [ ] No `rounded-2xl` / magic radii unless a documented persona owns the token override
 - [ ] No heavy shadow stack on static cards  
 - [ ] No mesh/neon/glow blobs as product chrome  
 - [ ] No side-accent-on-every-card decoration  

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Button, EmptyState } from "@uds/react";
+import { Button, EmptyState } from "@uds/react/ui";
 
 const meta = {
   title: "Components/EmptyState",

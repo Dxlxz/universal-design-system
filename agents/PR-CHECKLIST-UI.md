@@ -19,6 +19,8 @@
 - [ ] Domain-only chrome stays in app; generic chrome not forked “for speed”
 - [ ] **HCI:** targets usable (Fitts); one primary (Hick); status not color-only (WCAG/Nielsen)
 - [ ] **Laws card 30s review** — [`LAWS-CHEATCARD.md`](./LAWS-CHEATCARD.md)
+- [ ] **WCAG 2.2, when applicable:** focused control is not fully hidden by sticky chrome; character-key shortcuts are disableable/remappable/focus-scoped; same-flow data is not needlessly re-entered
+- [ ] **Live updates:** one appropriate `alert`/`status` announcement per meaningful change; no live-region spam, nested regions, or auto-dismissed actionable errors
 - [ ] Public `@uds/*` API change? Changeset + [`docs/governance/versioning.md`](../docs/governance/versioning.md)
 - [ ] Docs/inventory/Storybook updated if public component surface changed
 

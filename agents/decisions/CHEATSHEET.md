@@ -18,8 +18,9 @@ Full tables: domain files in this folder. Protocol: `00-decision-protocol.md`.
 | **Reusability** | **Facade + tokens + shared modules first** · compose before invent · promote at 2+ uses · no forked kits · [`reusability.md`](../../docs/design/reusability.md) |
 | **Optimal (right-sized)** | Meet quality floor · prefer ⭐ · no over-engineering unless forced / told · no underbuilding (async trio, authz, stable codes) |
 | **HCI / laws** | Fitts targets · Hick one primary · Jakob familiar · Nielsen #4 consistency · WCAG 2.2 AA · **card** [`LAWS-CHEATCARD.md`](../LAWS-CHEATCARD.md) · research `top-frontend-laws-rules-books-2026` · tables `hci.md` |
-| Taste | **Authority-modern** (2/6/8, borders, restrained accent) |
+| Taste | **Neutral foundation** by default (semantic tokens; current base 2/6/8); explicitly select a documented persona when product context warrants it |
 | UI kit | **`@uds/react`** (React+TW) or **`.uds-*`** (else) |
+| Consumer profile | **Custom** by default · specialized UI stays domain-local · COTS/vendor UI is isolated behind a reviewed boundary · hybrid = per-surface mix — [`consumer-profiles.md`](../../docs/guides/consumer-profiles.md) |
 | Status | **Icon + label + color** |
 | Color | **Semantic tokens only** |
 | Surfaces | **Canvas + card fill for fields** |
@@ -170,7 +171,7 @@ Full tables: domain files in this folder. Protocol: `00-decision-protocol.md`.
 | Docs only in Notion while Git drifts | Git is SSOT for agents |
 | Purple gradient chrome | **AI slop** — generic “premium” mesh |
 | Inter-only brand face | **AI slop** — default type as product identity |
-| Soft SaaS `rounded-2xl` / 6/12/16 as core default | Persona drift; authority-modern is 2/6/8 |
+| Soft SaaS `rounded-2xl` / 6/12/16 introduced without a persona decision | Undeclared scale drift; use the base or documented persona tokens |
 | Emoji status | Unprofessional + a11y |
 | Placeholder-as-label | A11y fail |
 | Missing empty / loading / error on async surfaces | **AI slop** — unfinished product |

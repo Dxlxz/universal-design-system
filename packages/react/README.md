@@ -51,6 +51,30 @@ Button, Input, Textarea, Card, Label, Dialog, Sheet, Popover, Select, Checkbox, 
 Full list: [`agents/COMPONENT-INVENTORY.md`](../../agents/COMPONENT-INVENTORY.md)  
 Storybook: `pnpm dev:storybook` from monorepo root.
 
+## Stable package entry points
+
+Product feature code should import from the canonical `@uds/react` facade. Two deliberately narrow public subpaths are also supported for package and framework boundaries:
+
+- `@uds/react/ui` — all and only the stable 0.1 UI facade components; it excludes theme helpers, utilities, and status icons.
+- `@uds/react/icons` — the five optional, decorative status SVG helpers.
+
+Do not import individual implementation files or raw Radix packages. The `@uds/react/ui` entry is an export-stability boundary, not a second component kit.
+
+## Status icons
+
+Use the opt-in `@uds/react/icons` subpath for the five status SVG helpers. Icons are decorative by default, so always pair one with visible status text and the corresponding `Badge` or `Alert` variant; color is never the only signal.
+
+```tsx
+import { Alert } from "@uds/react";
+import { StatusDanger } from "@uds/react/icons";
+
+<Alert variant="danger" title="Could not save" icon={<StatusDanger />}>
+  Check your connection and try again.
+</Alert>;
+```
+
+`danger` Alerts announce with `role="alert"`; the other Alert variants use the non-interrupting `role="status"`.
+
 ## Docs
 
 - [`docs/guides/vite-react-uds.md`](../../docs/guides/vite-react-uds.md)  

@@ -173,6 +173,7 @@ flowchart TD
 | Doc | Purpose |
 |-----|---------|
 | **[README.md](./README.md)** (this file) | E2E shape, team-size picker, research index, hard rules |
+| **[system-design.md](./system-design.md)** | Product system-design dossier — constraints, quality goals, boundaries, failure/recovery, operations, ownership, and review gate |
 | **[c4-default-saas.md](./c4-default-saas.md)** | Default SaaS C4 — UDS as package dependency, not host app |
 | **[c4-and-diagram-conventions.md](./c4-and-diagram-conventions.md)** | C4 L1–L3, Mermaid templates, colors/labels, when to use which diagram |
 | **[adr-index.md](./adr-index.md)** | How to write ADRs; Decision block vs ADR; index of known ADRs |

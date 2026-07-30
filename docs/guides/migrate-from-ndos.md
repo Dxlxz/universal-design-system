@@ -33,7 +33,7 @@ Reference path called out in `DESIGN.md`: NDOS REVAMP (Next.js + Tailwind v4 + s
 | One facade (`@uds/react` or `.uds-*`) | Second kit beside UDS |
 | Semantic tokens only in product UI | Hardcoded hex / dual token files |
 | Brand via `data-brand` + `--brand-h` | Restyling `--status-*` for brand fashion |
-| Radius authority-modern **2 / 6 / 8** (or soft-saas persona import) | Soft SaaS radius as silent default |
+| Radius uses semantic `--radius-*` tokens from the base configuration or a documented persona | Raw feature-local radius values or an undeclared scale |
 | Empty / loading / error kept or added | Happy-path-only redesign |
 
 Emit a **Decision** block when choosing big-bang vs strangler ([`agents/decisions/00-decision-protocol.md`](../../agents/decisions/00-decision-protocol.md)).
@@ -89,14 +89,14 @@ Until registry publish is live: prefer **workspace / monorepo** consume ([`consu
 
 ### Radius
 
-| NDOS / UDS default (authority-modern) | Value |
-|---------------------------------------|--------|
+| UDS current base configuration | Value |
+|--------------------------------|--------|
 | `--radius-sm` / item | **2px** |
 | `--radius-md` | **6px** |
 | `--radius-lg` | **8px** |
-| Soft SaaS persona | Separate import (e.g. 6/12/16) — **opt-in**, not default |
+| Soft SaaS reference persona | Separate import (e.g. 6/12/16) — select only when the product brief calls for it |
 
-No ad-hoc `rounded-2xl` / magic radii in features. Concentric: `inner ≈ outer − gap`.
+No ad-hoc `rounded-2xl` / magic radii in features. Concentric: `inner ≈ outer − gap`. A migration may retain the base or select a documented persona, but must not mix scales by screen.
 
 ### Theme attribute
 

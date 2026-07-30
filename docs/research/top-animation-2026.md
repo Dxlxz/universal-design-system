@@ -152,10 +152,10 @@ const popover = { duration: 0.2, ease: [0.2, 0, 0, 1] };
 | | |
 |--|--|
 | **Pros** | Natural physics; continuous gestures; interruption-friendly |
-| **Cons** | Different mental model than duration tokens; overshoot can feel “toy” on authority-modern UI |
+| **Cons** | Different mental model than duration tokens; overshoot can feel unsuitable for some product personas |
 | **Debt** | Med if mixed with CSS duration culture |
 | **Choose when** | Product *is* the interaction (sliders, physics demos, playful brand) |
-| **UDS** | Authority-modern default prefers **eased durations**, not bouncy springs on enterprise chrome |
+| **UDS** | Use eased duration tokens by default; choose springs only when the selected product persona and interaction justify them |
 
 ---
 

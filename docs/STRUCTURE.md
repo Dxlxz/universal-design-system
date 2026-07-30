@@ -56,6 +56,7 @@ Universal Design System/          ← clone THIS whole repo
 | Need | Path |
 |------|------|
 | **How to consume (reference vs packages)** | [`guides/consume-overview.md`](./guides/consume-overview.md) |
+| **Choose custom, specialized, COTS/vendor, or hybrid profile** | [`guides/consumer-profiles.md`](./guides/consumer-profiles.md) |
 | First steps | [`start/`](./start/) |
 | Packages | `packages/*` |
 | Day one demos | `pnpm day1` · [`guides/DAY1.md`](./guides/DAY1.md) |
@@ -66,6 +67,7 @@ Universal Design System/          ← clone THIS whole repo
 | Research | [`research/README.md`](./research/README.md) |
 | Consistency · phases · modules | research + [`guides/consistency-phases-modules-playbook.md`](./guides/consistency-phases-modules-playbook.md) |
 | Naming · version | playbook + [`governance/versioning.md`](./governance/versioning.md) |
+| System-design dossier | [`architecture/system-design.md`](./architecture/system-design.md) |
 | Product C4 | [`architecture/c4-default-saas.md`](./architecture/c4-default-saas.md) |
 | Package pipeline | [`design/how-it-works.md`](./design/how-it-works.md) |
 | Glossary / FAQ | [`glossary.md`](./glossary.md) · [`faq.md`](./faq.md) |

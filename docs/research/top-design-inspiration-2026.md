@@ -18,7 +18,7 @@ Sources: Colorlib / Fuel Results / SaaSUI inspiration roundups 2026; industry pr
 | Extract tokens (radius, type scale, surface ladder) | Paste whole visual language without tokens |
 | Note a11y (contrast, focus, motion) | Copy scroll-jacking / unreadable type |
 
-**Filter through:** authority-modern default · borders over fluff · one primary CTA · status = icon+label · WCAG.
+**Filter through:** the neutral foundation or the selected persona · one primary CTA · status = icon+label · WCAG.
 
 ---
 

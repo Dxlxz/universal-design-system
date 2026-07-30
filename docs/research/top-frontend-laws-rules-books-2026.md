@@ -25,6 +25,36 @@
 
 # Part A — UX / HCI “laws” (classic)
 
+## Evidence discipline (research update: 2026-07-30)
+
+Treat these concepts according to their evidence and force — never as a single interchangeable checklist:
+
+| Tag | Meaning | UDS use |
+|-----|---------|---------|
+| **Normative standard** | Testable requirement published by a standards body | WCAG 2.2 AA is the component and review floor |
+| **Empirical HCI model** | Research model that predicts a narrow class of behaviour | Apply to the relevant interaction; validate in product context |
+| **Heuristic / evaluation principle** | Expert review rule, not a compliance criterion | Use for screen and PR review, especially Nielsen |
+| **Perceptual / cognitive principle** | Useful model of attention, grouping or memory | Shape hierarchy, grouping and progressive disclosure; do not turn into magic numbers |
+| **Craft / process principle** | A decision aid for scope and architecture | Apply proportionately; it never overrides the visual SSOT or accessibility requirements |
+
+[Laws of UX](https://lawsofux.com/) is a curated catalogue and practical synthesis, not a normative standard or a substitute for the primary studies behind each named concept. Use its labels to prompt design review, then apply the appropriate evidence class above.
+
+### Additional frontend HCI concepts (catalogue extension)
+
+| Concept | Evidence tag | Plain meaning | Safe UDS application |
+|---------|--------------|---------------|----------------------|
+| **Choice overload** | Heuristic / cognitive principle | Too many comparable options can block a decision | Use hierarchy, sensible defaults and progressive disclosure; it reinforces Hick rather than creating a second rule |
+| **Chunking** | Cognitive principle | Meaningfully grouped information is easier to scan and process | Split long forms and settings into labelled sections; keep a field, help and error together |
+| **Cognitive load** | Cognitive principle | Interfaces consume limited attention and working memory | Remove irrelevant options, jargon, state changes and unnecessary context switches before adding visual polish |
+| **Cognitive bias** | Cognitive principle | Judgement is systematically affected by framing and context | Do not exploit bias for dark patterns; make defaults, costs, destructive outcomes and consent explicit |
+| **Flow** | Cognitive principle | Sustained focus is harmed by unrelated interruption | Preserve work-in-progress, avoid unnecessary modal interruptions and make recovery routes obvious |
+| **Uniform connectedness** | Perceptual principle | Visually connected elements appear more related | Use connectors, steppers and dividers only when a real relationship exists; do not fake dependency with decoration |
+| **Mental models** | Descriptive principle | People act using expectations formed elsewhere | Use familiar control behaviour and plain verb+noun labels; test deviations before standardising them |
+| **Paradox of the active user** | Usability observation | People usually act before reading documentation | Make first-use paths self-explanatory with defaults, empty states and contextual help instead of manuals alone |
+| **Selective attention** | Cognitive principle | Users focus on the subset relevant to their goal | Maintain one primary action and reserve emphasis for genuine status or risk; avoid badge and CTA spam |
+| **Working memory** | Cognitive principle | Active information is limited and transient | Prefer recognition over recall; do not interpret Miller’s 7±2 as a fixed navigation or form-item limit |
+| **Zeigarnik effect** | Memory effect | Interrupted tasks remain salient | Preserve draft progress, show honest completion state and provide a clear return path; never manufacture anxiety to drive conversion |
+
 Primary catalog: [Laws of UX](https://lawsofux.com/) (Jon Yablonski) — popular synthesis of older research. Below: **UDS-relevant subset** with enforcement.
 
 | # | Law | Plain meaning | UDS application |

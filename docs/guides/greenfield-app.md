@@ -238,7 +238,7 @@ Empty/loading/error research: [`top-empty-loading-error-2026.md`](../research/to
 <div style={{ background: "#1e293b", borderRadius: 16 }} />
 ```
 
-Radius authority-modern: **2 / 6 / 8** px (`--radius-sm/md/lg`). No `rounded-2xl` ad-hoc. Concentric: `inner ≈ outer − gap`.
+Use semantic `--radius-sm/md/lg` tokens from the current base **2 / 6 / 8** or a documented persona. No `rounded-2xl` ad-hoc. Concentric: `inner ≈ outer − gap`.
 
 Motion tiers: 0ms safety · ≤150ms chrome · 200ms popover · 300ms overlay · honor `prefers-reduced-motion`.
 
@@ -295,9 +295,9 @@ Full matrix: [`consume-smoke-tests.md`](./consume-smoke-tests.md).
 
 | Don’t | Why | Do instead |
 |-------|-----|------------|
-| Soft SaaS radius **6/12/16** as silent default | Default is authority-modern 2/6/8 | Import `soft-saas` persona deliberately |
+| Feature-local radius scale or an undeclared persona | Breaks one coherent product scale | Use the current base tokens or explicitly select/import a documented persona |
 | Second UI kit beside facade | Dual a11y + tokens | `@uds/react` only |
-| Purple/pink chrome gradients as “premium” | Banned slop | Flat `--primary` / brand scale |
+| Generic unbranded gradient chrome as “premium” | Template slop and contrast risk | Semantic brand surface; document intentional marketing art |
 | Inter-only brand face | Token fonts | `--font-sans` / brand faces via tokens |
 | Emoji as status | Color-only meaning fails a11y | Icon + label + color |
 | Happy-path-only screens | Ops debt | Empty + loading + error |

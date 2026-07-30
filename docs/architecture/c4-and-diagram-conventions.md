@@ -3,7 +3,7 @@
 **Purpose:** Shared rules so architecture diagrams stay **readable, consistent, and maintainable** across UDS monorepo docs, product ADRs, and agent-generated plans.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
 **Last research pass / updated:** 2026-07-17  
-**Scope:** C4 **L1 Context · L2 Container · L3 Component** for **Full-Stack UDS products** (and the UDS monorepo itself when documenting package boundaries).  
+**Scope:** C4 **L1 Context · L2 Container · L3 Component** plus **dynamic** and **deployment/environment** diagrams when temporal, trust, or operational boundaries need explicit design, for **Full-Stack UDS products** (and the UDS monorepo itself when documenting package boundaries).
 **Home:** [`docs/architecture/README.md`](./README.md)
 
 **Companions:**  

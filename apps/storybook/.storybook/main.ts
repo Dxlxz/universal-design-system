@@ -27,6 +27,11 @@ const config: StorybookConfig = {
       plugins: [tailwindcss()],
       resolve: {
         alias: {
+          "@uds/react/icons": path.resolve(
+            monorepoRoot,
+            "packages/react/src/icons/status.tsx",
+          ),
+          "@uds/react/ui": path.resolve(monorepoRoot, "packages/react/src/ui/index.ts"),
           "@uds/react": path.resolve(monorepoRoot, "packages/react/src/index.ts"),
         },
       },

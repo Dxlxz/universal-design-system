@@ -15,6 +15,7 @@
     "typecheck": "turbo run typecheck",
     "verify": "pnpm run test:tokens && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
     "test:tokens": "node packages/tokens/test/required-vars.test.mjs",
+    "test:browser": "playwright test",
     "playground:html": "pnpm --filter @uds/playground-html dev",
     "playground:vite": "pnpm --filter @uds/playground-vite dev",
     "dev:vite": "pnpm --filter @uds/playground-vite dev",
@@ -28,6 +29,7 @@
     "smoke:api:ci": "node scripts/smoke-api-oneshot.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.0",
     "turbo": "^2.5.4",
     "typescript": "^5.8.3"
   }

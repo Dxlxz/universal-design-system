@@ -26,6 +26,8 @@ Storybook: expand coverage ongoing under `apps/storybook`.
 
 Do **not** add components for tourism. Prefer composition of existing primitives.
 
+**Settings until 0.2:** Use [`settings-preferences.md`](../guides/settings-preferences.md) for heading-led settings sections, normal links, and stable form controls. Do not add a product-local tab, breadcrumb, avatar, icon-button, or password-field imitation to bypass this roadmap.
+
 ---
 
 ## Acceptance for any new stable component

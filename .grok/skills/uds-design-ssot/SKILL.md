@@ -1,10 +1,10 @@
 ---
 name: uds-design-ssot
 description: >
-  Audits and fixes Universal Design System consistency — tokens, radius 2/6/8,
-  motion tiers, facade rules, CSS pipeline, and doc/code drift. Use when the user
-  mentions design system, tokens, radius, theme bridge, foundation, anti-slop,
-  or "design SSOT"; or after UI kit changes.
+  Audits and fixes Universal Design System consistency — semantic radius tokens and
+  documented base/persona scales, motion tiers, facade rules, CSS pipeline, and
+  doc/code drift. Use when the user mentions design system, tokens, radius, theme
+  bridge, foundation, anti-slop, or "design SSOT"; or after UI kit changes.
 ---
 
 # UDS design SSOT playbook
@@ -24,7 +24,7 @@ description: >
 | Scope | `@uds/*` · GitHub Packages |
 | Kit | `@uds/react` facade (Radix); screens never import raw kits |
 | CSS | tokens → foundation → components → themes |
-| Radius | **2 / 6 / 8** px |
+| Radius | Semantic `--radius-*` tokens; current base is 2 / 6 / 8, while persona is product-selectable |
 | Motion | 0 · ≤150 · 200 · 300 ms |
 | Brand vs status | brand themable; status fixed |
 | React | Tailwind v4 **required** peer |
@@ -36,8 +36,10 @@ description: >
 
 ```
 - [ ] AGENTS.md + conflict order still accurate
-- [ ] tokens.css radii 2/6/8; --brand-h present
-- [ ] No purple chrome / Inter-only / emoji status in samples
+- [ ] tokens.css exposes the documented base radii and --brand-h
+- [ ] Features use semantic radius tokens; no product-local magic scale
+- [ ] Persona selection, when present, is documented and uses token overrides
+- [ ] No unbranded default-kit chrome, Inter-only identity, or emoji status in samples
 - [ ] No second status synonym (error vs danger)
 - [ ] Public token/class renames have deprecation + version note
 - [ ] COMPONENT-INVENTORY matches exports

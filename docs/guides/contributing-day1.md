@@ -60,7 +60,7 @@ Order matters:
 4. Decision tables when choosing: [`agents/decisions/README.md`](../../agents/decisions/README.md)  
 5. Conflict order: [`agents/CONFLICT-ORDER.md`](../../agents/CONFLICT-ORDER.md)  
 
-**Do not invent:** second UI kit, soft-saas radius as silent default, purple gradient “premium,” domain map chrome in core packages.
+**Do not invent:** a second UI kit, feature-local radius scales outside the base or a documented persona, generic unbranded “premium” styling, or domain map chrome in core packages.
 
 ---
 

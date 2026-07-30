@@ -22,16 +22,16 @@
 2. Apply the **Good** replacement (tokens + facade + server truth).  
 3. Tick the [PR anti-slop checklist](#pr-anti-slop-checklist) and [full-stack PR checklist](#full-stack-pr-checklist) before merge.  
 
-This is not a pixel mock — it’s a **judgment aid**. Defaults remain **authority-modern**: precision, borders, radius **2 / 6 / 8**, restrained accent.
+This is not a pixel mock — it’s a **judgment aid**. The default is a neutral foundation: semantic tokens, one coherent scale, accessible states, and fixed status semantics. The current base configuration is **2 / 6 / 8**; authority-modern is an explicit reference persona, not a universal default.
 
 ---
 
-## 1. Purple / pink chrome gradients
+## 1. Generic template chrome gradients
 
 | | |
 |--|--|
-| **Bad** | Hero, CTA, or nav uses `bg-gradient-to-r from-violet-500 to-fuchsia-500`, purple glow blobs, “AI premium” mesh behind every card. |
-| **Good** | Flat `bg-primary` / brand scale; optional chart series may use purple/pink **data** colors — never app chrome. |
+| **Bad** | Hero, CTA, or nav uses a default gradient, glow blobs, or “AI premium” mesh without a product brand/persona decision. |
+| **Good** | Use a semantic brand surface by default. An intentional gradient needs a documented brand/persona role, accessible contrast, and must not carry status meaning. |
 
 ```tsx
 // Bad
@@ -128,12 +128,12 @@ Research: [`top-fonts-2026.md`](../research/top-fonts-2026.md).
 
 ---
 
-## 6. Soft SaaS radius / ad-hoc rounding
+## 6. Documented radius scale / ad-hoc rounding
 
 | | |
 |--|--|
-| **Bad** | `rounded-2xl`, `rounded-[13px]`, pill everything by default. |
-| **Good** | Authority-modern **2 / 6 / 8** (`--radius-sm/md/lg`). Soft-saas persona only via **documented import**, not silent default. Concentric: `inner ≈ outer − gap`. |
+| **Bad** | `rounded-2xl`, `rounded-[13px]`, pill everything without a product/persona decision. |
+| **Good** | Use semantic `--radius-sm/md/lg` tokens from the current base **2 / 6 / 8** or a documented persona import. Concentric: `inner ≈ outer − gap`. |
 
 ---
 
@@ -468,7 +468,7 @@ Protocol: [`agents/decisions/00-decision-protocol.md`](../../agents/decisions/00
 | Emoji status | Icon + label + color |
 | Inter-only brand | `--font-sans` token stack |
 | Glass nav spam | Solid + border chrome |
-| `rounded-2xl` default | 2 / 6 / 8 tokens |
+| `rounded-2xl` default | Semantic radius tokens from base or documented persona |
 | Shadow-every-card | Borders + selective elevation |
 | Happy-path-only | Skeleton + empty + error |
 | “Something went wrong” alone | What + why + next (+ code/id) |
@@ -495,7 +495,7 @@ Reviewer (or agent self-check) before UI merge:
 - [ ] No **indigo utility** brand spray (unless brand pack is indigo and tokens own it)  
 - [ ] No glow orbs / mesh blobs as default atmosphere  
 - [ ] No glassmorphism as default sticky chrome  
-- [ ] No `rounded-2xl` / magic radius unless soft-saas **persona import** is intentional and documented  
+- [ ] No `rounded-2xl` / magic radius unless a documented persona owns the token override
 - [ ] No heavy shadow stack on static cards  
 - [ ] No card-in-cardocalypse (unnecessary nested cards)  
 - [ ] No badge spam on every heading/row  

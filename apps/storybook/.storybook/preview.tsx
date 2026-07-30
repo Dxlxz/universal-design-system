@@ -14,8 +14,8 @@ const preview: Preview = {
     },
     layout: "padded",
     a11y: {
-      // Fail CI on serious/critical when wired into pipelines
-      test: "todo",
+      // Surface serious/critical violations as errors when Storybook checks run.
+      test: "error",
     },
   },
   decorators: [

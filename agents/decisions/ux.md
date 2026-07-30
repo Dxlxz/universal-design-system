@@ -18,6 +18,8 @@ Pretty UI cannot fix a wrong flow.
 
 **Rule:** Confirmations → Dialog. Primary work → page or wizard, not nested modals.
 
+**Implementation:** For ordinary profile, notification, and workspace preference pages, use [`settings-preferences.md`](../../docs/guides/settings-preferences.md): one full page, heading-led sections, and explicit section saves. Do not substitute planned tabs for this pattern.
+
 ---
 
 ## Feedback & system status (Nielsen)
@@ -50,6 +52,8 @@ Pretty UI cannot fix a wrong flow.
 | Top tabs only | Simple | Scales poorly | Light | Low | ≤5 peer sections |
 | Hamburger everything | Clean chrome | Discoverability | Mobile web | Med | Small sites |
 | Command palette (⌘K) | Power users | Hidden for new users | Pro | Low as **add-on** | B2B once IA exists |
+
+**Implementation:** Apply the default through [`responsive-product-shell.md`](../../docs/guides/responsive-product-shell.md): one shared sidebar/header shell, a `Sheet` below `lg`, and bottom navigation only for its documented mobile exception.
 
 ---
 

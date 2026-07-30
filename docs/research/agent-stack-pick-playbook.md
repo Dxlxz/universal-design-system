@@ -77,7 +77,7 @@ From protocol — run top → bottom:
 | Order | Domain file | Owns |
 |-------|-------------|------|
 | 1 | Constraints (above) | Feasibility |
-| 2 | [`taste-and-feel.md`](../../agents/decisions/taste-and-feel.md) | Persona (default **authority-modern**) |
+| 2 | [`taste-and-feel.md`](../../agents/decisions/taste-and-feel.md) | Persona (default **neutral foundation**) |
 | 3 | [`ux.md`](../../agents/decisions/ux.md) | What the user must accomplish |
 | 4 | [`hci.md`](../../agents/decisions/hci.md) + [`a11y.md`](../../agents/decisions/a11y.md) | Can they do it safely? |
 | 5 | [`ui.md`](../../agents/decisions/ui.md) | Chrome in UDS tokens |

@@ -36,12 +36,13 @@ If the user already locked a choice, say: `Decision: locked by user — <choice>
 |-----------|--------|
 | Table has a **Default** and context matches | **Decide** — do not ask |
 | Two options equal and **debt differs** | Pick **lower debt** |
-| Product brand/identity not specified | Use **Taste → Authority-modern** default; note assumption |
+| Product brand/identity not specified | Use **Taste → Neutral foundation**; note that no persona is selected |
+| Persona would materially change the intended product experience | **Ask user** once, with a recommended persona |
 | Legal/compliance/safety ambiguity | **Ask user** once, with 2 options max |
 | Table says “needs product input” | **Ask** with recommended default marked |
 | User said “surprise me” / “you choose” | **Decide** with protocol block |
 
-**Rule:** Prefer deciding with an explicit assumption over blocking on preference.
+**Rule:** Prefer deciding with an explicit assumption over blocking on preference. A neutral foundation assumption must not silently become a product persona.
 
 ---
 
@@ -106,7 +107,7 @@ Do **not** pick a pretty UI that fails HCI/a11y. Do **not** pick a stack that fa
 
 | Do | Don't |
 |----|--------|
-| “Use authority-modern radius 2/6/8” | “We could try rounded-2xl or soft…” |
+| “Use documented UDS radius tokens from the selected base/persona” | “Add a one-off `rounded-[13px]` for this screen” |
 | “Pick React + TW v4 + @uds/react” | “MUI or Chakra or shadcn all work…” |
 | “Status = Badge with icon+label” | “Maybe emoji for speed” |
 | One recommended path | Equal-weight laundry lists |
@@ -129,10 +130,10 @@ Do **not** pick a pretty UI that fails HCI/a11y. Do **not** pick a stack that fa
 ### Decision
 | Field | Value |
 |-------|--------|
-| **Pick** | Authority-modern (2/6/8, borders over shadows) |
+| **Pick** | Neutral foundation (current base radius 2/6/8) |
 | **Domain** | Taste |
-| **Why** | B2B compliance product needs precision and trust, not consumer soft SaaS |
-| **Rejected** | Soft SaaS persona — too playful for safety-grade UI |
+| **Why** | The product brief does not establish a visual persona yet. |
+| **Rejected** | Authority-modern persona — no product constraint yet |
 | **Debt risk** | Low |
 | **Source table** | `agents/decisions/taste-and-feel.md` § Personas |
 ```

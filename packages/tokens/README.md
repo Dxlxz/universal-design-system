@@ -35,7 +35,7 @@ Check `package.json` `exports` for the published entry.
 
 - No raw hex in features — semantic tokens only  
 - Status vocab fixed: danger / warning / success / neutral / info  
-- Radius default **2 / 6 / 8**  
+- Semantic radius contract: current v1 base **2 / 6 / 8**; product features use tokens from the base or a documented persona
 - Renames are **semver breaks** — [`docs/governance/versioning.md`](../../docs/governance/versioning.md)
 
 ## Docs

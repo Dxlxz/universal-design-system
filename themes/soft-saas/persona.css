@@ -2,8 +2,8 @@
  * Soft-SaaS persona — softer radius + elevation.
  * Import-based only (no data-persona). Does not change status colors.
  *
- * Authority-modern default: 2 / 6 / 8
- * Soft-SaaS: 6 / 12 / 16
+ * Current base configuration: 2 / 6 / 8
+ * Soft-SaaS reference persona: 6 / 12 / 16
  */
 :root {
   --uds-radius-sm: 0.375rem; /* 6px */

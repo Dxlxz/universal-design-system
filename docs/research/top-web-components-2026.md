@@ -2,7 +2,7 @@
 
 **Purpose:** Decide when **Web Components (Custom Elements)** belong in a UDS-era product — multi-framework hosts, embeds, design-system distribution — without rewriting `@uds/react` or dual design systems.  
 **Motto:** *Simple. Optimal. No hidden debt.*  
-**UI note:** UDS owns look (**tokens**, radius **2 / 6 / 8**, empty / skeleton / error). Primary product path is **`@uds/css` + `@uds/tailwind` + `@uds/react`**. Web Components are a **distribution / host** strategy, not a second aesthetic. Bridge via **design-token CSS variables** — never fork brand into a WC-only theme.
+**UI note:** UDS owns the visual contract (**tokens**, semantic radius aliases with a current 2 / 6 / 8 base, empty / skeleton / error). Primary product path is **`@uds/css` + `@uds/tailwind` + `@uds/react`**. Web Components are a **distribution / host** strategy, not a second aesthetic. Bridge via **design-token CSS variables** — never fork brand into a WC-only theme.
 
 Sources: Lit / Open WC / Stencil / FAST docs, Shoelace & third-party WC kits, Custom Elements best practices, React wrappers for WC, design-token CSS variable patterns 2025–2026.
 
@@ -37,7 +37,7 @@ Sources: Lit / Open WC / Stencil / FAST docs, Shoelace & third-party WC kits, Cu
 | **Don’t dual-kit** | No Shoelace *look* beside UDS chrome in product shells |
 | **Wrap carefully for React** | Custom elements + React children/props have edge cases |
 | **Motion tiers** | 0 / ≤150 / 200 / 300 ms; honor `prefers-reduced-motion` |
-| **Radius authority-modern** | 2 / 6 / 8 — no `rounded-2xl` in WC skins either |
+| **Radius contract** | Use `--radius-sm/md/lg` from the current base or a documented persona; never invent a WC-local scale |
 
 ---
 

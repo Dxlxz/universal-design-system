@@ -5,7 +5,6 @@
 **Pressed:** **Consistency** — [`docs/design/consistency.md`](../docs/design/consistency.md) · **Reusability** — [`docs/design/reusability.md`](../docs/design/reusability.md).  
 **Laws cheat card:** [`LAWS-CHEATCARD.md`](./LAWS-CHEATCARD.md) · full catalog [`docs/research/top-frontend-laws-rules-books-2026.md`](../docs/research/top-frontend-laws-rules-books-2026.md).  
 
-
 Full research: `docs/research/design-system-rules.md`.  
 Decide with: `agents/decisions/`.  
 Banned detail: [`BANNED-PATTERNS.md`](./BANNED-PATTERNS.md) · gallery: [`docs/design/anti-slop-gallery.md`](../docs/design/anti-slop-gallery.md).  
@@ -20,7 +19,7 @@ Full-stack research: [`docs/research/full-stack-design-system-2026.md`](../docs/
 | 1 | **Facade only** — `@uds/react` or `.uds-*`; never raw Radix/MUI/Ant/Chakra in features |
 | 2 | **Semantic tokens only** in product UI — no hex / no primitive ramps |
 | 3 | **Brand ≠ status** — themes change brand; status vocabulary fixed |
-| 4 | **Radius 2/6/8** default — concentric nesting; no magic radii |
+| 4 | **Semantic radius contract** — use `--radius-*` tokens and one documented product scale; current base is 2/6/8, not a mandatory persona; no magic radii |
 | 5 | **Motion tiers** — 0 / ≤150 / 200 / 300; safety = 0ms |
 | 6 | **Status = icon + label + color** — never color-only or emoji |
 | 7 | **Async trio** — loading + empty + error on data surfaces |
@@ -29,7 +28,7 @@ Full-stack research: [`docs/research/full-stack-design-system-2026.md`](../docs/
 | 10 | **Decide** — Decision table from protocol; no option laundry lists |
 | 11 | **No dual design systems** in one app |
 | 12 | **Form fill = card surface** on canvas background |
-| 13 | **Anti-slop** — no indigo/purple chrome defaults, glow orbs, hero+3 cards, badge spam, cardocalypse, vague SaaS copy |
+| 13 | **Anti-slop** — no generic default-kit chrome, glow-orb decoration, template-card layouts, badge spam, cardocalypse, or vague SaaS copy |
 | 14 | **JSON not UI** — APIs return stable data/errors; client owns chrome via UDS |
 | 15 | **Server authz + secrets** — never UI-only permission; never secrets in the client |
 | 16 | **One ORM · one job system** per product workload — no dual platforms |
@@ -69,4 +68,3 @@ Reusability: [`docs/design/reusability.md`](../docs/design/reusability.md).
 6. Names + file paths match package dialect; no second JSON/status dialect  
 7. Public package API change → Changeset intent (when publish path applies)  
 8. Agent/docs paths updated if you moved SSOT  
-
