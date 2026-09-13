@@ -16,7 +16,7 @@ Full-stack research: [`docs/research/full-stack-design-system-2026.md`](../docs/
 
 | # | Rule |
 |---|------|
-| 1 | **Facade only** — `@uds/react` or `.uds-*`; never raw Radix/MUI/Ant/Chakra in features |
+| 1 | **Owned seam, ladder not mandate** — own semantic tokens + `.uds-*` + status/a11y/error vocabulary; **compose before wrapping**; re-export a pass-through wrapper; a second kit stays banned (§11). Ladder + scope: [ADR 0002](../docs/adr/0002-owned-layer-scope.md) |
 | 2 | **Semantic tokens only** in product UI — no hex / no primitive ramps |
 | 3 | **Brand ≠ status** — themes change brand; status vocabulary fixed |
 | 4 | **Semantic radius contract** — use `--radius-*` tokens and one documented product scale; current base is 2/6/8, not a mandatory persona; no magic radii |

@@ -116,7 +116,7 @@ Package scope: **`@uds/*`** (FE only). Registry: **GitHub Packages** (private). 
 
 ## Hard rules (do not break)
 
-1. **Facade only** — feature screens import `@uds/react` (or local `components/ui/*` re-exports), never raw Radix / MUI / Ant / Chakra / HeroUI.
+1. **Owned seam, ladder not mandate** — feature screens import `@uds/react` (or local `components/ui/*` re-exports) for shared and composite UI. Own the semantic contract: semantic tokens, `.uds-*`, status/a11y/error vocabulary, microcopy. Extend by **compose → wrap → own the source**; re-export a wrapper that only renames. A second UI kit for the same primitives stays banned. Scope and evidence: [ADR 0002](docs/adr/0002-owned-layer-scope.md).
 2. **Semantic tokens only in product UI** — use `--primary`, `bg-background`, etc. Do not hardcode hex/OKLCH or raw `--gray-700` in feature components.
 3. **Brand themable; status fixed** — override `--brand-*` / `--brand-h` via theme packs. Never restyle `--status-*` for brand fashion.
 4. **Radius** — feature UI uses semantic `--radius-*` tokens only. The current base configuration is **2 / 6 / 8** px (`--radius-sm/md/lg`), but products may select a documented persona scale; never use raw/ad-hoc radii. Concentric nesting: `inner ≈ outer − gap`.

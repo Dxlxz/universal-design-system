@@ -76,7 +76,7 @@ Canonical names: `danger | warning | success | neutral | info` (aliases OK).
 | **`@uds/react` facade** ⭐ | Owned; a11y; swap kit | Need UDS | Coherent | Low | React + TW apps |
 | **`.uds-*` CSS kit** ⭐ | Stack-agnostic | Fewer complex widgets | Honest HTML | Low | Vue/Svelte/HTML |
 | MUI / Ant / Chakra as kit | Huge catalog | Theme war; bundle | Foreign brand | High | Never with UDS |
-| Raw Radix in screens | Flexible | No visual system | Unstyled chaos | High | Never — facade only |
+| Raw Radix in screens | Flexible | No visual system | Unstyled chaos | High | Only where UDS has no component and composition cannot reach it — and only styled by UDS tokens/classes; never to replace a UDS component |
 | Copy random registry blocks | Speed | Unversioned debt | Slop collage | High | Avoid |
 
 ---

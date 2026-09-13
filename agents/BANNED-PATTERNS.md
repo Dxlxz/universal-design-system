@@ -42,7 +42,7 @@ Agents and humans must not introduce these. PR reviewers reject them.
 
 | Banned | Use instead |
 |--------|-------------|
-| Raw `@radix-ui/*` in feature screens | `@uds/react` (or app `components/ui` facade) |
+| Raw `@radix-ui/*` in feature screens **replacing a UDS component**, or styled by vendor defaults rather than UDS tokens | `@uds/react` (or app `components/ui` facade) |
 | MUI / Ant Design / Chakra / HeroUI as primary kit | UDS facade |
 | **Second UI kit** beside UDS for the same primitives (dual kit) | One facade |
 | Hardcoded `#hex` / `oklch(...)` in product components | Semantic CSS variables / Tailwind theme tokens |
@@ -142,7 +142,7 @@ Backend and full-stack agents must not invent dual platforms or leak design into
 |-------|----------|
 | Indigo / purple chrome, glow orbs, hero+3 cards | Visual / AI slop |
 | Badge spam, cardocalypse, vague copy | Visual / Copy |
-| Dual kit, dual tokens, raw Radix in features | Architecture |
+| Dual kit, dual tokens, uncustomised raw Radix in features | Architecture |
 | Happy-path-only async UI | UX |
 | Animated blocking / ignore reduced motion | Motion |
 | “Something went wrong” alone | Copy / UX |
