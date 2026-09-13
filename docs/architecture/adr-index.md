@@ -194,6 +194,7 @@ Use the **full template** when options were non-obvious or consequences span FE+
 | ID | Title | Status | Date | Summary |
 |----|-------|--------|------|---------|
 | [0001](../adr/0001-uds-foundations.md) | UDS foundations | Accepted | 2026-07-17 | `@uds/*` scope; GitHub Packages; tokens+CSS+React/TW facade; radius 2/6/8; OKLCH; status names; AI contract; hand CSS first |
+| [0002](../adr/0002-owned-layer-scope.md) | Owned layer scope — own the seam, not every component | Accepted | 2026-09-13 | Semantic contract (tokens, `.uds-*`, status/a11y/error vocab, microcopy) is mandatory; extension ladder use → configure → compose → wrap → own source → system; re-export pass-through wrappers; vendor primitives allowed at rung 6 only with UDS tokens; dual kit still forbidden |
 
 ### Planned / likely future ADRs (not written yet)
 
